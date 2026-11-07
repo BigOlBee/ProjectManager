@@ -1,0 +1,72 @@
+package com.unitedheavylift.project_manager.model;
+
+import java.time.LocalDateTime;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+/**
+ * Transport project for a customer. The title is also used as the
+ * name of the project folder in the document storage.
+ */
+@Entity
+@Table(name = "project")
+public class Project {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    private String title;
+
+    private String description;
+
+    private String basePath;
+
+    private LocalDateTime creationDate;
+
+    private String projectStatus;
+
+    // LAZY: the customer is only loaded when explicitly requested (JOIN FETCH)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "customer_id")
+    private Customer customer;
+
+    /** Required by JPA. Not intended for use in application code. */
+    protected Project() {
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getBasePath() {
+        return basePath;
+    }
+
+    public LocalDateTime getCreationDate() {
+        return creationDate;
+    }
+
+    public String getProjectStatus() {
+        return projectStatus;
+    }
+
+    public Customer getCustomer() {
+        return customer;
+    }
+}
