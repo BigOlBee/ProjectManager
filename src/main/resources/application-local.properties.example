@@ -2,8 +2,8 @@
 # Template for other computers: application-local.properties.example
 
 spring.datasource.url=jdbc:postgresql://localhost:5432/project_manager_db
-spring.datasource.username=<user>
-spring.datasource.password=<password>
+spring.datasource.username=YOUR_DB_USER
+spring.datasource.password=YOUR_DB_PASSWORD
 
 # Root folder for project documents. Always use "/" (a backslash is
 # swallowed in .properties files). Must be OUTSIDE the project folder.
