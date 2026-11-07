@@ -1,0 +1,10 @@
+# Local settings for THIS computer. Not part of the repository (see .gitignore).
+# Template for other computers: application-local.properties.example
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/project_manager_db
+spring.datasource.username=<user>
+spring.datasource.password=<password>
+
+# Root folder for project documents. Always use "/" (a backslash is
+# swallowed in .properties files). Must be OUTSIDE the project folder.
+documents.root=C:/...
