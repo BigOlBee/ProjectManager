@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+
+    <h1>Login</h1>
+
+    <p th:if="${param.error}">
+        Login failed. Please check your username and password.
+        If the problem persists, please contact an administrator.
+    </p>
+
+    <p th:if="${param.logout}">You have been logged out successfully.</p>
+
+    <form th:action="@{/login}" method="post">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autofocus>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password">
+
+        <button type="submit">Log in</button>
+    </form>
+
+</body>
+</html>
