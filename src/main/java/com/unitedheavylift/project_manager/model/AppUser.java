@@ -1,0 +1,84 @@
+package com.unitedheavylift.project_manager.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+/**
+ * User account of the application. Users are created via SQL;
+ * passwords are stored as BCrypt hashes and reset by an admin.
+ */
+@Entity
+@Table(name = "app_user")
+public class AppUser {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    private String username;
+
+    private String pwHash;
+
+    private String lastName;
+
+    private String firstName;
+
+    private String email;
+
+    private String phone;
+
+    // "admin", "user" or "external" (String for now, enum later)
+    private String userRole;
+
+    // "active" or "inactive"
+    private String userStatus;
+
+    private boolean canCreate;
+
+    /** Required by JPA. Not intended for use in application code. */
+    protected AppUser() {
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getPwHash() {
+        return pwHash;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public String getUserRole() {
+        return userRole;
+    }
+
+    public String getUserStatus() {
+        return userStatus;
+    }
+
+    public boolean isCanCreate() {
+        return canCreate;
+    }
+}
