@@ -38,6 +38,11 @@ public class Project {
     @JoinColumn(name = "customer_id")
     private Customer customer;
 
+    // LAZY: the creator is only loaded when explicitly requested (JOIN FETCH)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "created_by")
+    private AppUser createdBy;
+
     /** Required by JPA. Not intended for use in application code. */
     protected Project() {
     }
@@ -68,5 +73,9 @@ public class Project {
 
     public Customer getCustomer() {
         return customer;
+    }
+
+    public AppUser getCreatedBy() {
+        return createdBy;
     }
 }
