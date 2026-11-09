@@ -28,19 +28,19 @@ public class Task {
 
     private String description;
 
+    // "open", "in_progress", "awaiting_review" or "done" (String for now, enum later)
     private String taskStatus;
 
     private LocalDate dueDate;
 
     private LocalDateTime creationDate;
 
-    /**
-     * Relation to project.
-     */
+    // LAZY: the project is only loaded when explicitly requested (JOIN FETCH)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "project_id")
     private Project project;
 
+    // User who created the task
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by")
     private AppUser createdBy;
