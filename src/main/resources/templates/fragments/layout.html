@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<body>
+   
+    <!--/* Shared page header: current user and logout button. */-->
+    <header th:fragment="pageHeader">
+
+        <!--/* TODO (2.4): point to @{/} once the start page exists. */-->
+        <a th:href="@{/projects}">Home</a>
+
+        <span>
+            Logged in as: <strong sec:authentication="name">username</strong>
+        </span>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Log out</button>
+        </form>
+
+    </header>
+
+    <!--/* Shared success and error messages (flash attributes from a redirect). */-->
+    <th:block th:fragment="flashMessages">
+
+        <p class="message-success" th:if="${successMessage}" th:text="${successMessage}">Success message</p>
+        <p class="message-error" th:if="${errorMessage}" th:text="${errorMessage}">Error message</p>
+
+    </th:block>
+
+</body>
+
+</html>

@@ -6,13 +6,9 @@
     <title>Projects</title>
 </head>
 <body>
-    <header>
-        <span>Logged in as: <strong sec:authentication="name">username</strong></span>
 
-        <form th:action="@{/logout}" method="post">
-            <button type="submit">Log out</button>
-        </form>
-    </header>
+    <div th:replace="~{fragments/layout :: pageHeader}"></div>
+    <div th:replace="~{fragments/layout :: flashMessages}"></div>
     
     <h1>Projects</h1>
 
