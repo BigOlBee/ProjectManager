@@ -1,0 +1,102 @@
+package com.unitedheavylift.project_manager.model;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+
+/**
+ * Task within a project. Each task has a creator, a responsible user
+ * and optionally an assigned user (all project members).
+ */
+@Entity
+@Table(name ="task")
+public class Task {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    private String title;
+
+    private String description;
+
+    private String taskStatus;
+
+    private LocalDate dueDate;
+
+    private LocalDateTime creationDate;
+
+    /**
+     * Relation to project.
+     */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "project_id")
+    private Project project;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "created_by")
+    private AppUser createdBy;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "responsible")
+    private AppUser responsible;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "assigned_to")
+    private AppUser assignedTo;
+
+    /** Required by JPA. Not intended for use in application code. */
+    protected Task() {
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getTaskStatus() {
+        return taskStatus;
+    }
+
+    public LocalDate getDueDate() {
+        return dueDate;
+    }
+
+    public LocalDateTime getCreationDate() {
+        return creationDate;
+    }
+
+    public Project getProject() {
+        return project;
+    }
+
+    public AppUser getCreatedBy() {
+        return createdBy;
+    }
+
+    public AppUser getResponsible() {
+        return responsible;
+    }
+
+    public AppUser getAssignedTo() {
+        return assignedTo;
+    }
+
+    
+
+}
