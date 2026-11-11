@@ -60,8 +60,10 @@
 --                   → login must fail, orphaned project P5
 --   david.yilmaz    can create projects, creator of P2
 --   eva.becker      in NO project → empty start page
---   ext.pruefer     EXTERNAL, guest in P1 and P4 (read only, no customer list)
---   ext_gutachter   EXTERNAL, in no project → sees nothing
+--   ext.auditor     EXTERNAL, guest in P1 and P4 (guest → read only; external → no customer list)
+--   ext_surveyor    EXTERNAL, in no project → sees nothing
+--   ext.freelancer  EXTERNAL, contributor in P1 → may work in the project,
+--                   but still no customer list
 --
 -- PROJECTS (all four statuses covered)
 --   P1 Rotor Blade Transport Wind Farm Nordfeld     in_progress  main project,
@@ -128,14 +130,21 @@ INSERT INTO app_user (username, pw_hash, last_name, first_name, email, phone,
 
     -- External auditor: guest in P1 and P4. can_create MUST be false
     -- (CHECK constraint external_cannot_create).
-    ('ext.pruefer',   '$2a$10$fwKpWb8XfbPKBq.SHMw.5u9Olbg0PWZNAHCDln5TKw3e9khXjSL6m',
-     'Prüfer',        'Paul',  'p.pruefer@audit.example',    '0421 555-0301',
+    ('ext.auditor',   '$2a$10$fwKpWb8XfbPKBq.SHMw.5u9Olbg0PWZNAHCDln5TKw3e9khXjSL6m',
+     'Porter',        'Paul',  'p.porter@audit.example',     '0421 555-0301',
      'external', 'active',   false),
 
     -- EDGE CASE: external user without any project → sees nothing after
     -- login. Username with underscore (allowed by the regex).
-    ('ext_gutachter', '$2a$10$5MQRc5p4caoCKteQX06.yeWoI.p.r0ji5k1N3QPjObVySQfsq3Mmy',
-     'Gutachter',     'Greta', 'g.gutachter@audit.example',  NULL,
+    ('ext_surveyor',  '$2a$10$5MQRc5p4caoCKteQX06.yeWoI.p.r0ji5k1N3QPjObVySQfsq3Mmy',
+     'Gray',          'Greta', 'g.gray@survey.example',      NULL,
+     'external', 'active',   false),
+
+    -- External freelancer brought in for a single project: works like a
+    -- regular member there (project role contributor), but the user role
+    -- still blocks the customer list and creating projects.
+    ('ext.freelancer', '$2a$10$sv.OQgKOk7YMTvcEfXOWiuwBpJK4q2LFusymKPnc1wBslWMLBjBie',
+     'Fisher',        'Frank', 'f.fisher@freelance.example', '0471 555-0302',
      'external', 'active',   false);
 
 
@@ -268,8 +277,10 @@ INSERT INTO project (title, description, customer_id, base_path,
 -- ---------------------------------------------------------------------
 -- PROJECT_MEMBER (team lists)
 -- Application rule: the creator is automatically project lead.
--- External users are always guest. Each person at most once
--- per project.
+-- External users get a project role like everyone else (e.g. guest for
+-- auditors, contributor for freelancers); their user role only blocks
+-- global actions (customer list, creating projects). Each person at
+-- most once per project.
 -- ---------------------------------------------------------------------
 INSERT INTO project_member (project_id, user_id, member_role) VALUES
 
@@ -285,7 +296,10 @@ INSERT INTO project_member (project_id, user_id, member_role) VALUES
     ((SELECT id FROM project  WHERE title = 'Rotor Blade Transport Wind Farm Nordfeld'),
      (SELECT id FROM app_user WHERE username = 'clara.wolf'),   'contributor'),
     ((SELECT id FROM project  WHERE title = 'Rotor Blade Transport Wind Farm Nordfeld'),
-     (SELECT id FROM app_user WHERE username = 'ext.pruefer'),  'guest'),
+     (SELECT id FROM app_user WHERE username = 'ext.auditor'),  'guest'),
+    -- External freelancer with a regular project role
+    ((SELECT id FROM project  WHERE title = 'Rotor Blade Transport Wind Farm Nordfeld'),
+     (SELECT id FROM app_user WHERE username = 'ext.freelancer'), 'contributor'),
 
     -- P2: TWO project leads. Ben was appointed although he cannot create
     -- projects himself (project role ≠ global permission).
@@ -309,7 +323,7 @@ INSERT INTO project_member (project_id, user_id, member_role) VALUES
     ((SELECT id FROM project  WHERE title = 'Foundation Components Offshore Base (Phase 1)'),
      (SELECT id FROM app_user WHERE username = 'david.yilmaz'), 'contributor'),
     ((SELECT id FROM project  WHERE title = 'Foundation Components Offshore Base (Phase 1)'),
-     (SELECT id FROM app_user WHERE username = 'ext.pruefer'),  'guest'),
+     (SELECT id FROM app_user WHERE username = 'ext.auditor'),  'guest'),
 
     -- P5: orphaned, the only project lead is inactive
     ((SELECT id FROM project  WHERE title = 'Cable Drums Substation Süderdeich'),
