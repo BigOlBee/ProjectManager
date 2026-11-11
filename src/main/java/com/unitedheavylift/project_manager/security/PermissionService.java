@@ -25,6 +25,8 @@ public class PermissionService {
         this.projectMemberRepository = projectMemberRepository;
     }
 
+    
+    // GLOBAL RULES ---------------------------------------------------------
     /**
      * @param user the user to check
      * @return true if the user has the global role "admin"
@@ -33,6 +35,31 @@ public class PermissionService {
         return "admin".equals(user.getUserRole());
     }
 
+    /**
+     * Only users with the can_create flag may create projects. The
+     * database guarantees that admins always have it and external users
+     * never do (CHECK constraints).
+     *
+     * @param user the user
+     * @return true if the user may create projects
+     */
+    public boolean canCreateProject(AppUser user) {
+        return user.isCanCreate();
+    }
+
+    /**
+     * The customer list (and customer pages) are hidden from external
+     * users, regardless of their project roles.
+     *
+     * @param user the user
+     * @return true if the user may view customers
+     */
+    public boolean canViewCustomerList(AppUser user) {
+        return !"external".equals(user.getUserRole());
+    }
+
+
+    // PROJECT RULES --------------------------------------------------------
     /**
      * Looks up the role of a user within a project.
      *
@@ -136,6 +163,8 @@ public class PermissionService {
         return role.equals("lead") || role.equals("contributor");
     }
 
+
+    // TASK RULES -----------------------------------------------------------
     private boolean isResponsible(AppUser user, Task task) {
         return task.getResponsible().getId().equals(user.getId());
     }
