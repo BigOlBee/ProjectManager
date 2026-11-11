@@ -25,7 +25,7 @@ public class PermissionService {
         this.projectMemberRepository = projectMemberRepository;
     }
 
-    
+
     // GLOBAL RULES ---------------------------------------------------------
     /**
      * @param user the user to check
@@ -50,7 +50,10 @@ public class PermissionService {
     /**
      * The customer list (and customer pages) are hidden from external
      * users, regardless of their project roles.
-     *
+     * <p>
+     * The URLs are additionally locked in SecurityConfig
+     * ("/customers/**"); keep both rules in sync.
+     * 
      * @param user the user
      * @return true if the user may view customers
      */

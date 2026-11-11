@@ -22,7 +22,10 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+
             .authorizeHttpRequests(auth -> auth
+                // Same rule as PermissionService.canViewCustomerList(): keep both in sync
+                .requestMatchers("/customers/**").hasAnyRole("ADMIN", "USER")
                 .anyRequest().authenticated()
             )
             .formLogin(form -> form
