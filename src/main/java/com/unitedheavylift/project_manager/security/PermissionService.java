@@ -61,4 +61,77 @@ public class PermissionService {
         return isAdmin(user) || findMemberRole(user, project).isPresent();
     }
 
+    /**
+     * @param project the project to check
+     * @return true if the project has the status "archived"
+     */
+    public boolean isArchived(Project project) {
+        return "archived".equals(project.getProjectStatus());
+    }
+
+    /**
+     * Project data (description, status) may be edited by admins and
+     * project leads. Not blocked for archived projects, because the
+     * status must remain resettable; the form itself restricts access
+     * to the status field in this case (see {@link #isArchived(Project)}).
+     *
+     * @param user    the user
+     * @param project the project
+     * @return true if the user may open the "Edit project" page
+     */
+    public boolean canEditProject(AppUser user, Project project) {
+
+        if (isAdmin(user)) {
+            return true;
+        }
+
+        return findMemberRole(user, project).orElse("").equals("lead");
+    }
+
+    /**
+     * Tasks can never be created in archived projects. Admins and
+     * project leads can always create tasks otherwise; contributors
+     * only while the project is "in_progress".
+     *
+     * @param user    the user
+     * @param project the project
+     * @return true if the user may create a task in the project
+     */
+    public boolean canCreateTask(AppUser user, Project project) {
+
+        if (isArchived(project)) {
+            return false;
+        }
+        if (isAdmin(user)) {
+            return true;
+        }
+
+        String role = findMemberRole(user, project).orElse("");
+
+        return role.equals("lead")
+                || (role.equals("contributor")
+                    && "in_progress".equals(project.getProjectStatus()));
+    }
+
+    /**
+     * Documents can never be uploaded to archived projects. Otherwise
+     * admins, project leads and contributors may upload; guests may not.
+     *
+     * @param user    the user
+     * @param project the project
+     * @return true if the user may upload documents to the project
+     */
+    public boolean canUploadDocument(AppUser user, Project project) {
+
+        if (isArchived(project)) {
+            return false;
+        }
+        if (isAdmin(user)) {
+            return true;
+        }
+
+        String role = findMemberRole(user, project).orElse("");
+
+        return role.equals("lead") || role.equals("contributor");
+    }
 }
