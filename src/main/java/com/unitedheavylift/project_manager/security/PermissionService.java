@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import com.unitedheavylift.project_manager.model.AppUser;
 import com.unitedheavylift.project_manager.model.Project;
 import com.unitedheavylift.project_manager.model.ProjectMember;
+import com.unitedheavylift.project_manager.model.Task;
 import com.unitedheavylift.project_manager.repository.ProjectMemberRepository;
 
 
@@ -133,5 +134,72 @@ public class PermissionService {
         String role = findMemberRole(user, project).orElse("");
 
         return role.equals("lead") || role.equals("contributor");
+    }
+
+    private boolean isResponsible(AppUser user, Task task) {
+        return task.getResponsible().getId().equals(user.getId());
+    }
+
+    private boolean isAssignee(AppUser user, Task task) {
+        return task.getAssignedTo() != null
+                && task.getAssignedTo().getId().equals(user.getId());
+    }
+
+    /**
+     * The task status (up to "awaiting_review") may be changed by admins,
+     * project leads, the responsible user and the assignee. Never in
+     * archived projects.
+     * <p>
+     * The task must be loaded together with its project
+     * (see {@code TaskRepository.findByIdWithProject}).
+     *
+     * @param user the user
+     * @param task the task, loaded with its project
+     * @return true if the user may change the task status
+     */
+    public boolean canChangeTaskStatus(AppUser user, Task task) {
+
+        Project project = task.getProject();
+
+        if (isArchived(project)) {
+            return false;
+        }
+        if (isAdmin(user)) {
+            return true;
+        }
+        if (isResponsible(user, task) || isAssignee(user, task)) {
+            return true;
+        }
+
+        return findMemberRole(user, project).orElse("").equals("lead");
+    }
+
+    /**
+     * Setting a task to "done" is reserved for admins, project leads and
+     * the responsible user (the assignee can only request a review).
+     * Never possible in archived projects.
+     * <p>
+     * The task must be loaded together with its project
+     * (see {@code TaskRepository.findByIdWithProject}).
+     *
+     * @param user the user
+     * @param task the task, loaded with its project
+     * @return true if the user may set the task status to "done"
+     */
+    public boolean canSetTaskDone(AppUser user, Task task) {
+
+        Project project = task.getProject();
+
+        if (isArchived(project)) {
+            return false;
+        }
+        if (isAdmin(user)) {
+            return true;
+        }
+        if (isResponsible(user, task)) {
+            return true;
+        }
+
+        return findMemberRole(user, project).orElse("").equals("lead");
     }
 }
