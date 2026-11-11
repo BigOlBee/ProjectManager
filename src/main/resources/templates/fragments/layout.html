@@ -11,6 +11,9 @@
         <!--/* TODO (2.4): point to @{/} once the start page exists. */-->
         <a th:href="@{/projects}">Home</a>
 
+        <a th:if="${@permissionService.canViewCustomerList(currentUser)}"
+       th:href="@{/customers}">Customers</a>
+
         <span>
             Logged in as: <strong sec:authentication="name">username</strong>
         </span>
