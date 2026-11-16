@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+    <thead th:fragment="taskTableHead">
+    <tr>
+        <th>Title</th>
+        <th>Project</th>
+        <th>Status</th>
+        <th>Due</th>
+        <th>Created by</th>
+    </tr>
+    </thead>    
+    <tbody th:fragment="taskRowGroup(groupTitle, taskRows, highlightReview, emptyText)">
+
+        <tr>
+            <th colspan="5" scope="rowgroup" th:text="${groupTitle}">Group title</th>
+        </tr>
+
+        <tr th:if="${taskRows.isEmpty()}">
+            <td colspan="5" th:text="${emptyText}">No tasks.</td>
+        </tr>
+
+        <tr th:each="taskRow : ${taskRows}"
+            th:classappend="${highlightReview and taskRow.taskStatus == 'awaiting_review'} ? 'review-highlight'">
+            <td>
+                <a th:href="@{/tasks/{id}(id=${taskRow.id})}"
+                th:text="${taskRow.title}">Sample task</a>
+            </td>
+            <td th:text="${taskRow.projectTitle}">Project</td>
+            <td th:text="${taskRow.taskStatus}">Status</td>
+            <td th:text="${taskRow.dueDate} ?: '-'">Due date</td>
+            <td th:text="${taskRow.creatorName()}">Creator</td>
+        </tr>
+    </tbody>
+
+</body>
+</html>
+
+</body>
+
+</html>
+

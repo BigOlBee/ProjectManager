@@ -43,7 +43,9 @@ public class HomeController {
         model.addAttribute("projectRows", projectRows);
         model.addAttribute("assignedTaskRows",
                 taskRepository.findAssignedOverviews(currentUser.getId()));
-                
+        model.addAttribute("responsibleTaskRows",
+                taskRepository.findResponsibleOverviews(currentUser.getId()));
+
         return "home";
     }
 

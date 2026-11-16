@@ -50,34 +50,18 @@
         <section>
         <h2>Tasks</h2>
 
-        <h3>Assigned to me</h3>
+            <!--/* One table, one header, two seperate sets of rows */-->
+            <table>
+                <thead th:replace="~{fragments/tasks :: taskTableHead}"></thead>
 
-        <p th:if="${assignedTaskRows.isEmpty()}">No tasks are assigned to you.</p>
+                <tbody th:replace="~{fragments/tasks :: taskRowGroup('Assigned to me',
+                            ${assignedTaskRows}, false, 'No tasks are assigned to you.')}"></tbody>
 
-        <table th:unless="${assignedTaskRows.isEmpty()}">
-            <thead>
-                <tr>
-                    <th>Title</th>
-                    <th>Project</th>
-                    <th>Status</th>
-                    <th>Due</th>
-                    <th>Created by</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr th:each="taskRow : ${assignedTaskRows}">
-                    <td>
-                        <a th:href="@{/tasks/{id}(id=${taskRow.id})}"
-                           th:text="${taskRow.title}">Sample task</a>
-                    </td>
-                    <td th:text="${taskRow.projectTitle}">Project</td>
-                    <td th:text="${taskRow.taskStatus}">Status</td>
-                    <td th:text="${taskRow.dueDate} ?: '-'">Due date</td>
-                    <td th:text="${taskRow.creatorName()}">Creator</td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
+                <tbody th:replace="~{fragments/tasks :: taskRowGroup('Responsible',
+                            ${responsibleTaskRows}, true, 'You are not responsible for any tasks.')}"></tbody>
+            </table>
+
+        </section>
 
     </body>
 </html>
