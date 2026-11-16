@@ -1,7 +1,16 @@
 package com.unitedheavylift.project_manager.controller;
 
+import java.util.List;
+
+import com.unitedheavylift.project_manager.dto.ProjectOverview;
+import com.unitedheavylift.project_manager.security.PermissionService;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+
+import com.unitedheavylift.project_manager.model.AppUser;
+import com.unitedheavylift.project_manager.repository.ProjectRepository;
 
 /**
  * Displays the personal start page with the user's projects and tasks.
@@ -9,8 +18,27 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class HomeController {
 
+    private final ProjectRepository projectRepository;
+    private final PermissionService permissionService;
+
+    public HomeController(ProjectRepository projectRepository, PermissionService permissionService) {
+        this.projectRepository = projectRepository;
+        this.permissionService = permissionService;
+    }
+
     @GetMapping("/")
-    public String showHome() {
+    public String showHome(
+        @ModelAttribute(name = "currentUser", binding = false) AppUser currentUser, Model model) {
+
+        List<ProjectOverview> projectRows;
+        if (permissionService.isAdmin(currentUser)) {
+            projectRows = projectRepository.findAllOverviews(currentUser.getId());
+        } else {
+            projectRows = projectRepository.findOverviewsForMember(currentUser.getId());
+        }
+
+        model.addAttribute("projectRows", projectRows);
+
         return "home";
     }
 
