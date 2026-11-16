@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 
 import com.unitedheavylift.project_manager.model.AppUser;
 import com.unitedheavylift.project_manager.repository.ProjectRepository;
+import com.unitedheavylift.project_manager.repository.TaskRepository;
 
 /**
  * Displays the personal start page with the user's projects and tasks.
@@ -19,10 +20,12 @@ import com.unitedheavylift.project_manager.repository.ProjectRepository;
 public class HomeController {
 
     private final ProjectRepository projectRepository;
+    private final TaskRepository taskRepository;
     private final PermissionService permissionService;
 
-    public HomeController(ProjectRepository projectRepository, PermissionService permissionService) {
+    public HomeController(ProjectRepository projectRepository, TaskRepository taskRepository, PermissionService permissionService) {
         this.projectRepository = projectRepository;
+        this.taskRepository = taskRepository;
         this.permissionService = permissionService;
     }
 
@@ -38,7 +41,9 @@ public class HomeController {
         }
 
         model.addAttribute("projectRows", projectRows);
-
+        model.addAttribute("assignedTaskRows",
+                taskRepository.findAssignedOverviews(currentUser.getId()));
+                
         return "home";
     }
 
