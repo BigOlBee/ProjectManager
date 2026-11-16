@@ -30,7 +30,7 @@ public class SecurityConfig {
             )
             .formLogin(form -> form
                 .loginPage("/login")
-                .defaultSuccessUrl("/projects", true)   // change to "/" once the start page exists
+                .defaultSuccessUrl("/", true)   // change to "/" once the start page exists
                 .permitAll()
             )
             // Logout itself is active by default; permitAll() is needed so that

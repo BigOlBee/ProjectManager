@@ -9,7 +9,7 @@
     <header th:fragment="pageHeader">
 
         <!--/* TODO (2.4): point to @{/} once the start page exists. */-->
-        <a th:href="@{/projects}">Home</a>
+        <a th:href="@{/}">Home</a>
 
         <a th:if="${@permissionService.canViewCustomerList(currentUser)}"
        th:href="@{/customers}">Customers</a>
