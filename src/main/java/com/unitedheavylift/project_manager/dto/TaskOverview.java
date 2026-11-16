@@ -32,4 +32,15 @@ public record TaskOverview(Integer id,
                 : creatorFirstName + " " + creatorLastName;
     }
 
+    /**
+     * Returns whether the task is overdue: it has a due date that lies
+     * before today and it is not done yet. A task due today is not overdue.
+     */
+    public boolean isOverdue() {
+
+        return dueDate != null                          
+                && dueDate.isBefore(LocalDate.now())    
+                && !"done".equals(taskStatus);          
+    }
+
 }
