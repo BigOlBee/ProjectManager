@@ -6,6 +6,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+import com.unitedheavylift.project_manager.util.NameFormatter;
+
 /**
  * User account of the application. Users are created via SQL;
  * passwords are stored as BCrypt hashes and reset by an admin.
@@ -80,5 +82,12 @@ public class AppUser {
 
     public boolean isCanCreate() {
         return canCreate;
+    }
+
+    /**
+     * Returns the name to display, e.g. "Anna Schmidt" or "Administrator".
+     */
+    public String getDisplayName() {
+        return NameFormatter.fullName(firstName, lastName);
     }
 }

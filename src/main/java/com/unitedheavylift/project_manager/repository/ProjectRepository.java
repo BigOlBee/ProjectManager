@@ -1,6 +1,7 @@
 package com.unitedheavylift.project_manager.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -52,4 +53,20 @@ public interface ProjectRepository extends JpaRepository<Project, Integer> {
             order by p.title
             """)
     List<ProjectOverview> findAllOverviews(@Param("userId") Integer userId);
+
+     /**
+     * Loads a project together with its customer and its creator,
+     * for the project detail page.
+     *
+     * @param projectId id of the project
+     * @return the project, or empty if no project has this id
+     */
+    @Query("""
+            select p
+            from Project p
+            join fetch p.customer
+            join fetch p.createdBy
+            where p.id = :projectId
+            """)
+    Optional<Project> findByIdWithCustomerAndCreator(@Param("projectId") Integer projectId);
 }

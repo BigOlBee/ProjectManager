@@ -1,6 +1,7 @@
 package com.unitedheavylift.project_manager.dto;
 
 import java.time.LocalDate;
+import com.unitedheavylift.project_manager.util.NameFormatter;
 
 /**
  * The task list to be displayed on the start page.
@@ -26,10 +27,7 @@ public record TaskOverview(Integer id,
      * last name if no first name is stored.
      */
     public String creatorName() {
-
-        return creatorFirstName == null
-                ? creatorLastName
-                : creatorFirstName + " " + creatorLastName;
+        return NameFormatter.fullName(creatorFirstName, creatorLastName);
     }
 
     /**
