@@ -2,6 +2,8 @@ package com.unitedheavylift.project_manager.controller;
 
 import com.unitedheavylift.project_manager.model.AppUser;
 import com.unitedheavylift.project_manager.model.Project;
+import com.unitedheavylift.project_manager.repository.ProjectContactRepository;
+import com.unitedheavylift.project_manager.repository.ProjectMemberRepository;
 import com.unitedheavylift.project_manager.repository.ProjectRepository;
 import com.unitedheavylift.project_manager.security.PermissionService;
 
@@ -14,7 +16,6 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.server.ResponseStatusException;
 
-
 /**
  * Handles the project detail page.
  */
@@ -23,11 +24,17 @@ public class ProjectController {
 
     private final ProjectRepository projectRepository;
     private final PermissionService permissionService;
+    private final ProjectMemberRepository projectMemberRepository;
+    private final ProjectContactRepository projectContactRepository;
 
     public ProjectController(ProjectRepository projectRepository,
-                             PermissionService permissionService) {
+                             PermissionService permissionService,
+                             ProjectMemberRepository projectMemberRepository,
+                             ProjectContactRepository projectContactRepository) {
         this.projectRepository = projectRepository;
         this.permissionService = permissionService;
+        this.projectMemberRepository = projectMemberRepository;
+        this.projectContactRepository = projectContactRepository;
     }
 
     /**
@@ -49,7 +56,9 @@ public class ProjectController {
             throw new AccessDeniedException("Project " + projectId + " not visible for this user");
         }
 
-    model.addAttribute("project", project);
+        model.addAttribute("project", project);
+        model.addAttribute("memberRows", projectMemberRepository.findMemberOverviews(projectId));
+        model.addAttribute("contactRows", projectContactRepository.findContactOverviews(projectId));
 
         return "project-detail";  
     }
