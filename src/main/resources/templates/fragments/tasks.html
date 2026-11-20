@@ -3,45 +3,42 @@
 
 <body>
 
-    <thead th:fragment="taskTableHead">
+    <thead th:fragment="taskTableHead(showProject)">
     <tr>
         <th>Title</th>
-        <th>Project</th>
+        <th th:if="${showProject}">Project</th>
         <th>Status</th>
         <th>Due</th>
         <th>Created by</th>
     </tr>
     </thead>    
-    <tbody th:fragment="taskRowGroup(groupTitle, taskRows, highlightReview, emptyText)">
+
+    <tbody th:fragment="taskRowGroup(groupTitle, taskRows, highlightReview, emptyText, showProject)">
 
         <tr>
-            <th colspan="5" scope="rowgroup" th:text="${groupTitle}">Group title</th>
+            <th th:colspan="${showProject} ? 5 : 4" scope="rowgroup" th:text="${groupTitle}">Group title</th>
         </tr>
 
         <tr th:if="${taskRows.isEmpty()}">
-            <td colspan="5" th:text="${emptyText}">No tasks.</td>
+            <td th:colspan="${showProject} ? 5 : 4" th:text="${emptyText}">No tasks.</td>
         </tr>
 
         <tr th:each="taskRow : ${taskRows}"
             th:classappend="${highlightReview and taskRow.taskStatus == 'awaiting_review'} ? 'review-highlight'">
             <td>
                 <a th:href="@{/tasks/{id}(id=${taskRow.id})}"
-                th:text="${taskRow.title}">Sample task</a>
+                   th:text="${taskRow.title}">Sample task</a>
             </td>
-            <td th:text="${taskRow.projectTitle}">Project</td>
+            <td th:if="${showProject}" th:text="${taskRow.projectTitle}">Project</td>
             <td th:text="${taskRow.taskStatus}">Status</td>
             <td th:classappend="${taskRow.isOverdue()} ? 'overdue'">
                 <span th:text="${taskRow.dueDate} ?: '-'">2026-11-23</span>
                 <span th:if="${taskRow.isOverdue()}">(overdue)</span>
-            </td>   
+            </td>
             <td th:text="${taskRow.creatorName()}">Creator</td>
-        </tr>
+            </tr>
     </tbody>
 
 </body>
-</html>
-
-</body>
-
 </html>
 

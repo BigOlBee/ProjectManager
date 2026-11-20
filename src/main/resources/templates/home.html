@@ -52,14 +52,12 @@
 
             <!--/* One table, one header, two seperate sets of rows */-->
             <table>
-                <thead th:replace="~{fragments/tasks :: taskTableHead}"></thead>
-
+                <thead th:replace="~{fragments/tasks :: taskTableHead(true)}"></thead>
                 <tbody th:replace="~{fragments/tasks :: taskRowGroup('Assigned to me',
-                            ${assignedTaskRows}, false, 'No tasks are assigned to you.')}"></tbody>
-
+                            ${assignedTaskRows}, false, 'No tasks are assigned to you.', true)}"></tbody>
                 <tbody th:replace="~{fragments/tasks :: taskRowGroup('Responsible',
-                            ${responsibleTaskRows}, true, 'You are not responsible for any tasks.')}"></tbody>
-            </table>
+                            ${responsibleTaskRows}, true, 'You are not responsible for any tasks.', true)}"></tbody>
+            </table>    
 
         </section>
 

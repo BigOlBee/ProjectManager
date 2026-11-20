@@ -64,6 +64,15 @@
 
     </aside>
 
+    <section class="project-tasks">
+        <h2>Tasks</h2>
+        <table>
+            <thead th:replace="~{fragments/tasks :: taskTableHead(false)}"></thead>
+            <tbody th:replace="~{fragments/tasks :: taskRowGroup('All tasks',
+                        ${taskRows}, false, 'No tasks in this project yet.', false)}"></tbody>
+        </table>
+    </section>
+
 </main>
 
 </body>

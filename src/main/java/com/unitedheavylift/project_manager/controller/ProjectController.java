@@ -5,6 +5,7 @@ import com.unitedheavylift.project_manager.model.Project;
 import com.unitedheavylift.project_manager.repository.ProjectContactRepository;
 import com.unitedheavylift.project_manager.repository.ProjectMemberRepository;
 import com.unitedheavylift.project_manager.repository.ProjectRepository;
+import com.unitedheavylift.project_manager.repository.TaskRepository;
 import com.unitedheavylift.project_manager.security.PermissionService;
 
 import org.springframework.http.HttpStatus;
@@ -26,15 +27,18 @@ public class ProjectController {
     private final PermissionService permissionService;
     private final ProjectMemberRepository projectMemberRepository;
     private final ProjectContactRepository projectContactRepository;
+    private final TaskRepository taskRepository;
 
     public ProjectController(ProjectRepository projectRepository,
                              PermissionService permissionService,
                              ProjectMemberRepository projectMemberRepository,
-                             ProjectContactRepository projectContactRepository) {
+                             ProjectContactRepository projectContactRepository,
+                             TaskRepository taskRepository) {
         this.projectRepository = projectRepository;
         this.permissionService = permissionService;
         this.projectMemberRepository = projectMemberRepository;
         this.projectContactRepository = projectContactRepository;
+        this.taskRepository = taskRepository;
     }
 
     /**
@@ -59,6 +63,7 @@ public class ProjectController {
         model.addAttribute("project", project);
         model.addAttribute("memberRows", projectMemberRepository.findMemberOverviews(projectId));
         model.addAttribute("contactRows", projectContactRepository.findContactOverviews(projectId));
+        model.addAttribute("taskRows", taskRepository.findProjectOverviews(projectId));
 
         return "project-detail";  
     }

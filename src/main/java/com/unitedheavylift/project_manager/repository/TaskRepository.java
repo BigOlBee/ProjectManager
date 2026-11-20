@@ -66,4 +66,23 @@ public interface TaskRepository extends JpaRepository<Task, Integer> {
             order by t.dueDate asc nulls last, t.title
             """)
     List<TaskOverview> findResponsibleOverviews(@Param("userId") Integer userId);
+
+    /**
+     * Returns all tasks of a project for the project page,
+     * ordered by due date (tasks without due date last) and title.
+     *
+     * @param projectId id of the project
+     * @return task rows, never null
+     */
+    @Query("""
+            select new com.unitedheavylift.project_manager.dto.TaskOverview(
+                       t.id, t.title, p.title, t.taskStatus, t.dueDate,
+                       u.firstName, u.lastName)
+            from Task t
+            join t.project p
+            join t.createdBy u
+            where p.id = :projectId
+            order by t.dueDate asc nulls last, t.title
+            """)
+    List<TaskOverview> findProjectOverviews(@Param("projectId") Integer projectId);
 }
