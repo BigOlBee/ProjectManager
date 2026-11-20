@@ -13,6 +13,8 @@
     <aside class="project-sidebar">
 
         <h1 th:text="${project.title}">Project title</h1>
+        <a th:if="${@permissionService.canEditProject(currentUser, project)}"
+           th:href="@{/projects/{projectId}/edit(projectId=${project.id})}">Edit project</a>
         <p th:text="${project.description}">Project description</p>
 
         <dl>
@@ -66,6 +68,8 @@
 
     <section class="project-tasks">
         <h2>Tasks</h2>
+         <a th:if="${@permissionService.canCreateTask(currentUser, project)}"
+           th:href="@{/projects/{projectId}/tasks/new(projectId=${project.id})}">New task</a>
         <table>
             <thead th:replace="~{fragments/tasks :: taskTableHead(false)}"></thead>
             <tbody th:replace="~{fragments/tasks :: taskRowGroup('All tasks',
@@ -73,10 +77,10 @@
         </table>
     </section>
 
-        <!--/* [L] Zweites Register: Dokumente, neueste zuerst (Sortierung macht die Abfrage) */-->
     <section class="project-documents">
         <h2>Documents</h2>
-
+        <a th:if="${@permissionService.canUploadDocument(currentUser, project)}"
+           th:href="@{/projects/{projectId}/documents/new(projectId=${project.id})}">Upload document</a>
         <p th:if="${documentRows.isEmpty()}">No documents in this project yet.</p>
 
         <table th:unless="${documentRows.isEmpty()}">
