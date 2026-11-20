@@ -2,6 +2,7 @@ package com.unitedheavylift.project_manager.controller;
 
 import com.unitedheavylift.project_manager.model.AppUser;
 import com.unitedheavylift.project_manager.model.Project;
+import com.unitedheavylift.project_manager.repository.DocumentRepository;
 import com.unitedheavylift.project_manager.repository.ProjectContactRepository;
 import com.unitedheavylift.project_manager.repository.ProjectMemberRepository;
 import com.unitedheavylift.project_manager.repository.ProjectRepository;
@@ -28,17 +29,20 @@ public class ProjectController {
     private final ProjectMemberRepository projectMemberRepository;
     private final ProjectContactRepository projectContactRepository;
     private final TaskRepository taskRepository;
+    private final DocumentRepository documentRepository;
 
     public ProjectController(ProjectRepository projectRepository,
                              PermissionService permissionService,
                              ProjectMemberRepository projectMemberRepository,
                              ProjectContactRepository projectContactRepository,
-                             TaskRepository taskRepository) {
+                             TaskRepository taskRepository,
+                             DocumentRepository documentRepository) {
         this.projectRepository = projectRepository;
         this.permissionService = permissionService;
         this.projectMemberRepository = projectMemberRepository;
         this.projectContactRepository = projectContactRepository;
         this.taskRepository = taskRepository;
+        this.documentRepository = documentRepository;
     }
 
     /**
@@ -64,6 +68,7 @@ public class ProjectController {
         model.addAttribute("memberRows", projectMemberRepository.findMemberOverviews(projectId));
         model.addAttribute("contactRows", projectContactRepository.findContactOverviews(projectId));
         model.addAttribute("taskRows", taskRepository.findProjectOverviews(projectId));
+        model.addAttribute("documentRows", documentRepository.findProjectOverviews(projectId));
 
         return "project-detail";  
     }

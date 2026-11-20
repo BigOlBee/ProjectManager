@@ -73,6 +73,33 @@
         </table>
     </section>
 
+        <!--/* [L] Zweites Register: Dokumente, neueste zuerst (Sortierung macht die Abfrage) */-->
+    <section class="project-documents">
+        <h2>Documents</h2>
+
+        <p th:if="${documentRows.isEmpty()}">No documents in this project yet.</p>
+
+        <table th:unless="${documentRows.isEmpty()}">
+            <thead>
+            <tr>
+                <th>File name</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Uploaded by</th>
+                <th>Uploaded</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="documentRow : ${documentRows}">
+                <td th:text="${documentRow.fileName}">file.pdf</td>
+                <td th:text="${documentRow.category}">other</td>
+                <td th:text="${documentRow.fileType} ?: '-'">pdf</td>
+                <td th:text="${documentRow.uploaderName()}">First Last</td>
+                <td th:text="${#temporals.format(documentRow.uploadDate, 'yyyy-MM-dd HH:mm')}">2026-01-01 12:00</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
 </main>
 
 </body>
