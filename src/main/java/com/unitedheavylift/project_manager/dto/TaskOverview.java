@@ -1,6 +1,8 @@
 package com.unitedheavylift.project_manager.dto;
 
 import java.time.LocalDate;
+
+import com.unitedheavylift.project_manager.model.Task;
 import com.unitedheavylift.project_manager.util.NameFormatter;
 
 /**
@@ -31,14 +33,13 @@ public record TaskOverview(Integer id,
     }
 
     /**
-     * Returns whether the task is overdue: it has a due date that lies
-     * before today and it is not done yet. A task due today is not overdue.
+     * Returns whether the task is overdue.
+     *
+     * @return true if the task is overdue
+     * @see Task#isOverdue(LocalDate, String)
      */
     public boolean isOverdue() {
-
-        return dueDate != null                          
-                && dueDate.isBefore(LocalDate.now())    
-                && !"done".equals(taskStatus);          
+        return Task.isOverdue(dueDate, taskStatus);
     }
 
 }

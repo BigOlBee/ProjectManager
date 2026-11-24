@@ -97,6 +97,29 @@ public class Task {
         return assignedTo;
     }
 
-    
+    /**
+     * Central overdue rule, shared by the entity and the task overview rows.
+     * A task is overdue if it has a due date before today and is not done.
+     * A task due today is not overdue.
+     *
+     * @param dueDate    due date, may be null
+     * @param taskStatus raw task status, e.g. "open"
+     * @return true if the task is overdue
+     */
+    public static boolean isOverdue(LocalDate dueDate, String taskStatus) {
+        return dueDate != null
+                && dueDate.isBefore(LocalDate.now())
+                && !"done".equals(taskStatus);
+    }
+
+    /**
+     * Returns whether this task is overdue.
+     *
+     * @return true if this task is overdue
+     * @see #isOverdue(LocalDate, String)
+     */
+    public boolean isOverdue() {
+        return isOverdue(dueDate, taskStatus);
+    }
 
 }

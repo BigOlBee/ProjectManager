@@ -21,7 +21,6 @@ public record MemberOverview(String firstName,
      * Returns true if the user no longer belongs to the company.
      */
     public boolean isInactive() {
-        // fester Text vorn → equals() wird nie auf null aufgerufen (wie bei isOverdue)
         return "inactive".equals(userStatus);
     }
 
