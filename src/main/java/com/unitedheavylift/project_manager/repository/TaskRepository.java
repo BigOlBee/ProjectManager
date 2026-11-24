@@ -85,4 +85,22 @@ public interface TaskRepository extends JpaRepository<Task, Integer> {
             order by t.dueDate asc nulls last, t.title
             """)
     List<TaskOverview> findProjectOverviews(@Param("projectId") Integer projectId);
+
+    /**
+     * Loads a task with its project, creator, responsible user and
+     * (optional) assignee in a single query, for the task page.
+     *
+     * @param taskId id of the task
+     * @return the task, or empty if it does not exist
+     */
+    @Query("""
+            select t
+            from Task t
+            join fetch t.project
+            join fetch t.createdBy
+            join fetch t.responsible
+            left join fetch t.assignedTo
+            where t.id = :taskId
+            """)
+    Optional<Task> findByIdWithDetails(@Param("taskId") Integer taskId);
 }

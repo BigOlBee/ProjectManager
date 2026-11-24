@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+    <head th:replace="~{fragments/layout :: pageHead(${task.title})}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: pageHeader}"></div>
+<div th:replace="~{fragments/layout :: flashMessages}"></div>
+
+<main class="content">
+    <h1 th:text="${task.title}">Task title</h1>
+</main>
+
+</body>
+</html>
