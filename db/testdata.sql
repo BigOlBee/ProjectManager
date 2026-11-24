@@ -222,8 +222,11 @@ INSERT INTO project (title, description, customer_id, base_path,
      'in_progress'),
 
     -- P2: planned (members may NOT create tasks here)
+    -- EDGE CASE: multi-line description (E'...' with \n), like the task
+    -- 'Compile permit documents'. Expected: line breaks stay visible on
+    -- the project page (CSS white-space: pre-line).
     ('Tower Segment Handling Port Husum',
-     'Handling and onward transport of tower segments from the port of Husum. Planning in progress.',
+     E'Handling and onward transport of tower segments from the port of Husum.\nOpen points:\n- Storage area at the port\n- Crane availability\n- Route to the wind farm',
      (SELECT id FROM customer WHERE name = 'Beispiel Windpark GmbH'),
      'projects/Tower Segment Handling Port Husum',
      now() - INTERVAL '20 days',

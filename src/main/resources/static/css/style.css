@@ -395,3 +395,8 @@ a:hover {
 .login-form .btn {
     margin-top: 18px;
 }
+
+/* Keeps line breaks entered by the user, collapses repeated spaces */
+.multiline {
+    white-space: pre-line;
+}

@@ -1,5 +1,6 @@
 package com.unitedheavylift.project_manager.dto;
 
+import com.unitedheavylift.project_manager.model.AppUser;
 import com.unitedheavylift.project_manager.util.NameFormatter;
 
 /**
@@ -18,10 +19,13 @@ public record MemberOverview(String firstName,
     }
 
     /**
-     * Returns true if the user no longer belongs to the company.
+     * Returns whether the member is inactive.
+     *
+     * @return true if the member is inactive
+     * @see AppUser#isInactive(String)
      */
     public boolean isInactive() {
-        return "inactive".equals(userStatus);
+        return AppUser.isInactive(userStatus);
     }
 
 }

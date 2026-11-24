@@ -8,6 +8,54 @@
 
 <main class="content">
     <h1 th:text="${task.title}">Task title</h1>
+
+    <p class="page-subtitle">
+        Task in
+        <a th:href="@{/projects/{projectId}(projectId=${task.project.id})}"
+           th:text="${task.project.title}">Project title</a>
+    </p>
+
+    <section class="task-description">
+        <h2>Description</h2>
+        <p class="multiline" th:text="${task.description}">Description text</p>
+    </section>
+        <section class="task-details">
+        <h2>Details</h2>
+        <dl>
+            <dt>Status</dt>
+            <dd>
+                <span class="badge"
+                      th:classappend="|badge-${task.taskStatus}|"
+                      th:text="#{|status.${task.taskStatus}|}">Status</span>
+            </dd>
+
+            <dt>Due</dt>
+            <dd th:classappend="${task.isOverdue()} ? 'overdue'">
+                <span th:text="${task.dueDate} ?: 'No due date'">2026-11-23</span>
+                <span th:if="${task.isOverdue()}">(overdue)</span>
+            </dd>
+
+            <dt>Responsible</dt>
+            <dd th:classappend="${task.responsible.isInactive()} ? 'inactive'">
+                <span th:text="${task.responsible.displayName}">Responsible name</span>
+                <span th:if="${task.responsible.isInactive()}">(inactive)</span>
+            </dd>
+
+            <dt>Assigned to</dt>
+            <dd th:if="${task.assignedTo == null}" class="empty-hint">Not assigned</dd>
+            <dd th:unless="${task.assignedTo == null}"
+                th:classappend="${task.assignedTo.isInactive()} ? 'inactive'">
+                <span th:text="${task.assignedTo.displayName}">Assignee name</span>
+                <span th:if="${task.assignedTo.isInactive()}">(inactive)</span>
+            </dd>
+
+            <dt>Creation Date</dt>
+            <dd th:text="${#temporals.format(task.creationDate, 'yyyy-MM-dd')}">2026-11-01</dd>
+
+            <dt>Created by</dt>
+            <dd th:text="${task.createdBy.displayName}">Creator name</dd>
+        </dl>
+    </section>
 </main>
 
 </body>

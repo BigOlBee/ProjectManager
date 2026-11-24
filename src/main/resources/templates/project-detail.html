@@ -12,7 +12,7 @@
         <h1 th:text="${project.title}">Project title</h1>
         <a th:if="${@permissionService.canEditProject(currentUser, project)}"
            th:href="@{/projects/{projectId}/edit(projectId=${project.id})}">Edit project</a>
-        <p th:text="${project.description}">Project description</p>
+        <p class="multiline" th:text="${project.description}">Project description</p>
 
         <dl>
             <dt>Status</dt>

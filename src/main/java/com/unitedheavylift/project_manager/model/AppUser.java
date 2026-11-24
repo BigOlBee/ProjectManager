@@ -90,4 +90,24 @@ public class AppUser {
     public String getDisplayName() {
         return NameFormatter.fullName(firstName, lastName);
     }
+
+    /**
+     * Central rule for inactive users, shared by the entity and member overview rows.
+     *
+     * @param userStatus raw user status, e.g. "active"
+     * @return true if the status marks the user as inactive
+     */
+    public static boolean isInactive(String userStatus) {
+        return "inactive".equals(userStatus);
+    }
+
+    /**
+     * Returns whether this user is inactive.
+     *
+     * @return true if this user is inactive
+     * @see #isInactive(String)
+     */
+    public boolean isInactive() {
+        return isInactive(userStatus);
+    }
 }
