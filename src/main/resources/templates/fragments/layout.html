@@ -3,25 +3,38 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
     xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
+<head th:fragment="pageHead(pageTitle)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${pageTitle} - Project Manager|">Project Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
 <body>
    
     <!--/* Shared page header: current user and logout button. */-->
-    <header th:fragment="pageHeader">
+    <header class="topbar" th:fragment="pageHeader">
+    <div class="topbar-inner">
+        
+        <a class="brand" th:href="@{/}">
+            <img class="brand-logo" th:src="@{/images/logo.png}" alt="United Heavy Lift - Home">
+        </a>
 
-        <!--/* TODO (2.4): point to @{/} once the start page exists. */-->
-        <a th:href="@{/}">Home</a>
+        <nav class="topbar-nav" aria-label="Main">
+            <a class="topbar-link" th:href="@{/}">Home</a>
+            <a class="topbar-link"
+               th:if="${@permissionService.canViewCustomerList(currentUser)}"
+               th:href="@{/customers}">Customers</a>
+        </nav>
 
-        <a th:if="${@permissionService.canViewCustomerList(currentUser)}"
-       th:href="@{/customers}">Customers</a>
+        <div class="topbar-user">
+            <span>Logged in as <strong sec:authentication="name">username</strong></span>
+            <form th:action="@{/logout}" method="post">
+                <button class="btn btn-secondary btn-small" type="submit">Log out</button>
+            </form>
+        </div>
 
-        <span>
-            Logged in as: <strong sec:authentication="name">username</strong>
-        </span>
-
-        <form th:action="@{/logout}" method="post">
-            <button type="submit">Log out</button>
-        </form>
-
+    </div>
     </header>
 
     <!--/* Shared success and error messages (flash attributes from a redirect). */-->

@@ -1,65 +1,79 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"> 
 
-    <head>
-
-        <meta charset="UTF-8">
-        <title>Home</title>
-
-    </head>
+    <head th:replace="~{fragments/layout :: pageHead('Home')}"></head>
 
     <body>
 
         <div th:replace="~{fragments/layout :: pageHeader}"></div>
-        <div th:replace="~{fragments/layout :: flashMessages}"></div>
 
-        <h1>Home</h1>
+        <main class="content">
 
-        <section>
-            <h2>Projects</h2>
+            <div th:replace="~{fragments/layout :: flashMessages}"></div>
+            
+            <div class="page-head">
+                <h1 class="page-title"
+                    th:text="${#strings.isEmpty(currentUser.firstName)} ? 'Welcome!' : |Welcome, ${currentUser.firstName}!|">Welcome!</h1>
+                <p class="page-subtitle">Your projects and tasks at a glance.</p>
+            </div>
 
-            <a th:if="${@permissionService.canCreateProject(currentUser)}"
-            th:href="@{/projects/new}">New project</a>
+            <div class="columns">
 
-            <!-- show table only if member is part of at least 1 project -->
-            <p th:if="${projectRows.isEmpty()}">You are not a member of any project yet.</p>
+                <section class="card card-projects">
 
-            <table th:unless="${projectRows.isEmpty()}">
-                <thead>
-                    <tr>
-                        <th>Title</th>
-                        <th>Status</th>
-                        <th>My role</th>
-                        <th>Customer</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr th:each="row : ${projectRows}">
-                        <td>
-                            <a th:href="@{/projects/{id}(id=${row.id})}"
-                            th:text="${row.title}">Sample title</a>
-                        </td>
-                        <td th:text="${row.projectStatus}">Status</td>
-                        <td th:text="${row.memberRole} ?: '-'">Role</td>
-                        <td th:text="${row.customerName}">Customer name</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+                    <div class="card-head">
+                        <h2 class="card-title">Projects</h2>
+                        <a class="btn btn-primary btn-small"
+                           th:if="${@permissionService.canCreateProject(currentUser)}"
+                           th:href="@{/projects/new}">New project</a>
+                    </div>
 
-        <section>
-        <h2>Tasks</h2>
+                    <!--/* Hint instead of an empty table when the user has no projects */-->
+                    <p class="empty-hint" th:if="${projectRows.isEmpty()}">You are not a member of any project yet.</p>
 
-            <!--/* One table, one header, two seperate sets of rows */-->
-            <table>
-                <thead th:replace="~{fragments/tasks :: taskTableHead(true)}"></thead>
-                <tbody th:replace="~{fragments/tasks :: taskRowGroup('Assigned to me',
-                            ${assignedTaskRows}, false, 'No tasks are assigned to you.', true)}"></tbody>
-                <tbody th:replace="~{fragments/tasks :: taskRowGroup('Responsible',
-                            ${responsibleTaskRows}, true, 'You are not responsible for any tasks.', true)}"></tbody>
-            </table>    
+                    <ul class="project-list" th:unless="${projectRows.isEmpty()}">
+                        <li class="project-item" th:each="row : ${projectRows}">
 
-        </section>
+                            <div class="project-main">
+                                <a class="project-title"
+                                   th:href="@{/projects/{id}(id=${row.id})}"
+                                   th:text="${row.title}">Sample title</a>
+                                <span class="project-customer" th:text="${row.customerName}">Customer name</span>
+                            </div>
 
+                            <div class="project-meta">
+                                <span class="role"
+                                      th:if="${row.memberRole != null}"
+                                      th:classappend="|role-${row.memberRole}|"
+                                      th:text="#{|role.${row.memberRole}|}">Role</span>
+                                <span class="badge"
+                                      th:classappend="|badge-${row.projectStatus}|"
+                                      th:text="#{|status.${row.projectStatus}|}">Status</span>
+                            </div>
+
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="card card-tasks">
+                    <div class="card-head">
+                        <h2 class="card-title">Tasks</h2>
+                    </div>
+
+                    <div class="table-scroll">
+                        <!--/* One table, one header, two separate sets of rows */-->
+                        <table>
+                            <thead th:replace="~{fragments/tasks :: taskTableHead(true)}"></thead>
+                            <tbody th:replace="~{fragments/tasks :: taskRowGroup('Assigned to me',
+                                        ${assignedTaskRows}, false, 'No tasks are assigned to you.', true)}"></tbody>
+                            <tbody th:replace="~{fragments/tasks :: taskRowGroup('Responsible',
+                                        ${responsibleTaskRows}, true, 'You are not responsible for any tasks.', true)}"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+
+        </main>
     </body>
 </html>

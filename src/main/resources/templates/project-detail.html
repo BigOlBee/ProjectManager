@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title th:text="${project.title}">Project</title>
-</head>
+<head th:replace="~{fragments/layout :: pageHead(${project.title})}"></head>
 <body>
 
 <div th:replace="~{fragments/layout :: pageHeader}"></div>
@@ -19,7 +16,11 @@
 
         <dl>
             <dt>Status</dt>
-            <dd th:text="${project.projectStatus}">in_progress</dd>
+            <dd>
+                <span class="badge"
+                    th:classappend="|badge-${project.projectStatus}|"
+                    th:text="#{|status.${project.projectStatus}|}">In progress</span>
+            </dd>
 
             <dt>Customer</dt>
             <dd>
@@ -44,7 +45,9 @@
                 th:classappend="${memberRow.isInactive()} ? 'inactive'">
                 <span th:text="${memberRow.displayName()}">First Last</span>
                 <span th:if="${memberRow.isInactive()}">(inactive)</span>,
-                <span th:text="${memberRow.memberRole}">lead</span>
+                <span class="role"
+                    th:classappend="|role-${memberRow.memberRole}|"
+                    th:text="#{|role.${memberRow.memberRole}|}">Lead</span>
             </li>
         </ul>
 

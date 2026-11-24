@@ -30,13 +30,17 @@
                    th:text="${taskRow.title}">Sample task</a>
             </td>
             <td th:if="${showProject}" th:text="${taskRow.projectTitle}">Project</td>
-            <td th:text="${taskRow.taskStatus}">Status</td>
+            <td>
+                <span class="badge"
+                    th:classappend="|badge-${taskRow.taskStatus}|"
+                    th:text="#{|status.${taskRow.taskStatus}|}">Status</span>
+            </td>
             <td th:classappend="${taskRow.isOverdue()} ? 'overdue'">
                 <span th:text="${taskRow.dueDate} ?: '-'">2026-11-23</span>
                 <span th:if="${taskRow.isOverdue()}">(overdue)</span>
             </td>
             <td th:text="${taskRow.creatorName()}">Creator</td>
-            </tr>
+        </tr>
     </tbody>
 
 </body>
