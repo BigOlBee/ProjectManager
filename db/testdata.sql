@@ -81,6 +81,7 @@
 --   Küstenstrom Müller & Söhne KG   umlauts + "&" in the name (search, HTML)
 --   Fjordwind A/S                   NO projects, NO contacts, incomplete
 --                                   address, "/" in the name, foreign postal code
+--   North Sea Lift Ltd              UK address (long postal code, country GB)
 -- =====================================================================
 
 BEGIN;
@@ -151,20 +152,19 @@ INSERT INTO app_user (username, pw_hash, last_name, first_name, email, phone,
 -- ---------------------------------------------------------------------
 -- CUSTOMER
 -- ---------------------------------------------------------------------
-INSERT INTO customer (name, street, house_nr, postal_code, city) VALUES
-    ('Musterwind Energie GmbH',       'Hafenstraße', '12',    '27568', 'Bremerhaven'),
-    ('Beispiel Windpark GmbH',        'Deichweg',    '4a',    '25813', 'Husum'),
+INSERT INTO customer (name, street, house_nr, postal_code, city, country) VALUES
+    ('Musterwind Energie GmbH',       'Hafenstraße', '12',    '27568', 'Bremerhaven', 'DE'),
+    ('Beispiel Windpark GmbH',        'Deichweg',    '4a',    '25813', 'Husum',       'DE'),
 
-    -- EDGE CASE: umlauts and "&" in the name. "&" is a special character
-    -- in HTML, Thymeleaf (th:text) must display it correctly.
-    -- House number as a range.
-    ('Küstenstrom Müller & Söhne KG', 'Am Siel',     '12-14', '26721', 'Emden'),
+    -- EDGE CASE: umlauts and "&" in the name. ...
+    ('Küstenstrom Müller & Söhne KG', 'Am Siel',     '12-14', '26721', 'Emden',       'DE'),
 
-    -- EDGE CASE: customer without projects and contacts (empty lists on
-    -- the customer page), incomplete address (NULL), 4-digit foreign
-    -- postal code, "/" in the name (allowed for customers, only project
-    -- titles become folder names).
-    ('Fjordwind A/S',                 NULL,          NULL,    '6700',  'Esbjerg');
+    -- EDGE CASE: customer without projects and contacts ...
+    ('Fjordwind A/S',                 NULL,          NULL,    '6700',  'Esbjerg',     'DK'),
+
+    -- EDGE CASE: UK postal code with a space (8 characters, needs
+    -- postal_code VARCHAR(10)). No projects, no contacts.
+    ('North Sea Lift Ltd',            'Quay Road',   '7',     'AB12 3CD', 'Aberdeen', 'GB');
 
 
 -- ---------------------------------------------------------------------

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: pageHead(${customer.name})}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: pageHeader}"></div>
+
+<main class="content">
+    <h1 th:text="${customer.name}">Customer name</h1>
+    
+    <section class="customer-address">
+        <h2>Address</h2>
+
+        <p th:unless="${customer.hasAddress()}">No address on file.</p>
+
+        <div class="address" th:if="${customer.hasAddress()}">
+            <div th:unless="${#strings.isEmpty(customer.streetLine)}"
+                 th:text="${customer.streetLine}">Street 1</div>
+            <div th:unless="${#strings.isEmpty(customer.cityLine)}"
+                 th:text="${customer.cityLine}">12345 City</div>
+            <div th:unless="${#strings.isEmpty(customer.countryName)}"
+                 th:text="${customer.countryName}">Country</div>
+        </div>
+    </section>
+
+    <section class="customer-contacts">
+        <h2>Contacts</h2>
+        <th:block th:replace="~{fragments/contacts :: contactList(${contactRows},
+                    'No contacts for this customer.')}"></th:block>
+    </section>
+</main>
+
+</body>
+</html>

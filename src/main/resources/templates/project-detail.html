@@ -52,20 +52,8 @@
         </ul>
 
         <h2>Contacts</h2>
-        <p th:if="${contactRows.isEmpty()}">No contacts linked to this project.</p>
-
-        <ul th:unless="${contactRows.isEmpty()}">
-            <li th:each="contactRow : ${contactRows}">
-                <span th:text="${contactRow.displayName()}">First Last</span><br>
-
-                <a th:href="|mailto:${contactRow.email}|"
-                   th:text="${contactRow.email}">name@example.com</a>
-
-                <th:block th:if="${contactRow.phone != null}">
-                    <br><span th:text="${contactRow.phone}">0471 555-0000</span>
-                </th:block>
-            </li>
-        </ul>
+        <th:block th:replace="~{fragments/contacts :: contactList(${contactRows},
+                    'No contacts linked to this project.')}"></th:block>
 
     </aside>
 

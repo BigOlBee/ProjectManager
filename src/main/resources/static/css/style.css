@@ -313,3 +313,85 @@ a:hover {
     margin: 8px 0;
     color: var(--color-text-muted);
 }
+
+.card-address {
+    flex: 1 1 280px;
+}
+
+.card-contacts {
+    flex: 2 1 420px;
+}
+
+/* Contact list from fragments/contacts.html (customer page and project page) */
+.contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.contact-item {
+    padding: 12px 0;
+    border-top: 1px solid var(--color-divider);
+}
+
+.contact-item:first-child {
+    border-top: none;
+}
+
+.contact-name {
+    font-weight: 600;
+}
+
+/* Login page: card centered horizontally and vertically */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 380px;
+    padding-bottom: 24px;
+}
+
+.login-logo {
+    display: block;
+    height: 44px;
+    width: auto;
+    margin: 0 auto 20px;
+}
+
+.login-message {
+    margin: 0 0 12px;
+    font-size: 14px;
+}
+
+.login-error {
+    color: var(--color-primary);
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.login-form label {
+    margin-top: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.login-form input {
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid #BDBDBD;
+    border-radius: 4px;
+}
+
+.login-form .btn {
+    margin-top: 18px;
+}

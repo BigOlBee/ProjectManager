@@ -45,9 +45,17 @@ CREATE TABLE customer (
     name VARCHAR(200) NOT NULL UNIQUE,
 
     street      VARCHAR(50),
-    house_nr    VARCHAR(5),
-    postal_code VARCHAR(5),
-    city        VARCHAR(30)
+    -- Long enough for ranges and suffixes, e.g. '12-14' or '112a-114b'
+    house_nr    VARCHAR(10),
+    -- International formats, e.g. 'SW1A 1AA' (UK) or '12345-6789' (US)
+    postal_code VARCHAR(10),
+    city        VARCHAR(30),
+
+    -- ISO 3166-1 alpha-2 code in upper case, e.g. 'DE', 'DK', 'GB'.
+    -- VARCHAR instead of CHAR: Hibernate's schema validation expects
+    -- varchar for String fields.
+    country VARCHAR(2)
+        CHECK (country ~ '^[A-Z]{2}$')
 );
 
 

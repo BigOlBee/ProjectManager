@@ -22,10 +22,7 @@
 
         <nav class="topbar-nav" aria-label="Main">
             <a class="topbar-link" th:href="@{/}">Home</a>
-            <a class="topbar-link"
-               th:if="${@permissionService.canViewCustomerList(currentUser)}"
-               th:href="@{/customers}">Customers</a>
-        </nav>
+        </nav>  
 
         <div class="topbar-user">
             <span>Logged in as <strong sec:authentication="name">username</strong></span>

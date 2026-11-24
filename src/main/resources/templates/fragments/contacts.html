@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<th:block th:fragment="contactList(rows, emptyText)">
+
+    <p class="empty-hint" th:if="${rows.isEmpty()}" th:text="${emptyText}">No contacts.</p>
+
+    <ul class="contact-list" th:unless="${rows.isEmpty()}">
+        <li class="contact-item" th:each="contactRow : ${rows}">
+            <span class="contact-name" th:text="${contactRow.displayName()}">First Last</span><br>
+
+            <a th:href="|mailto:${contactRow.email}|"
+               th:text="${contactRow.email}">name@example.com</a>
+
+            <th:block th:if="${contactRow.phone != null}">
+                <br><span th:text="${contactRow.phone}">0471 555-0000</span>
+            </th:block>
+        </li>
+    </ul>
+
+</th:block>
+
+</body>
+</html>

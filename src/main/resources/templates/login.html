@@ -5,24 +5,35 @@
 
 <body>
 
-    <h1>Login</h1>
+    <main class="login-page">
 
-    <p th:if="${param.error}">
-        Login failed. Please check your username and password.
-        If the problem persists, please contact an administrator.
-    </p>
+        <section class="card login-card">
 
-    <p th:if="${param.logout}">You have been logged out successfully.</p>
+            <img class="login-logo" th:src="@{/images/logo.png}" alt="Company logo">
 
-    <form th:action="@{/login}" method="post">
-        <label for="username">Username</label>
-        <input type="text" id="username" name="username" autofocus>
+            <div class="card-head">
+                <h1 class="card-title">Login</h1>
+            </div>
 
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password">
+            <p class="login-message login-error" th:if="${param.error}">
+                Login failed. Please check your username and password.
+                If the problem persists, please contact an administrator.
+            </p>
 
-        <button type="submit">Log in</button>
-    </form>
+            <p class="login-message" th:if="${param.logout}">You have been logged out successfully.</p>
+
+            <form class="login-form" th:action="@{/login}" method="post">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" autofocus>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password">
+
+                <button class="btn btn-primary" type="submit">Log in</button>
+            </form>
+
+        </section>
+    </main>
 
 </body>
 </html>
