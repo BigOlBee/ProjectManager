@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+    <head th:replace="~{fragments/layout :: pageHead('New project')}"></head>
+<body>
+
+    <div th:replace="~{fragments/layout :: pageHeader}"></div>
+    <div th:replace="~{fragments/layout :: flashMessages}"></div>   
+
+    <main class="content">
+        <h1 class="page-title">New project</h1>
+
+        <section class="card">
+            <form th:action="@{/projects/new}" th:object="${projectForm}" method="post">
+
+                <label for="title">Title</label>
+                <input type="text" th:field="*{title}">
+                    <p class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Error</p>
+
+            <label for="description">Description</label>
+            <textarea th:field="*{description}" rows="5"></textarea>
+            <p class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Error</p>
+
+                <label for="customerId">Customer</label>
+                <select th:field="*{customerId}">
+                    <option value="">Please select a customer</option>
+                    <option th:each="customer : ${customerOptions}"
+                            th:value="${customer.id}"
+                            th:text="${customer.name}">Customer name</option>
+                </select>
+                    <p class="field-error" th:if="${#fields.hasErrors('customerId')}" th:errors="*{customerId}">Error</p>
+
+                <dl class="detail-list">
+                    <dt>Status</dt>
+                    <dd>
+                        <span class="badge badge-planned" th:text="#{status.planned}">Planned</span>
+                    </dd>
+
+                    <dt>Project lead</dt>
+                    <dd th:text="${currentUser.displayName}">Your name</dd>
+
+                    <dt>Creation date</dt>
+                    <dd th:text="${#temporals.format(#temporals.createToday(), 'yyyy-MM-dd')}">2026-11-21</dd>
+                </dl>
+
+                <button type="submit" class="btn btn-primary">Create project</button>
+            <a class="btn btn-secondary" th:href="@{/}">Cancel</a>
+
+            </form>
+        </section>
+    </main>
+</body>
+</html>

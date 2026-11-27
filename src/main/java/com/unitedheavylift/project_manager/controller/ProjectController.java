@@ -1,7 +1,11 @@
 package com.unitedheavylift.project_manager.controller;
 
+import jakarta.validation.Valid;
+
+import com.unitedheavylift.project_manager.dto.ProjectForm;
 import com.unitedheavylift.project_manager.model.AppUser;
 import com.unitedheavylift.project_manager.model.Project;
+import com.unitedheavylift.project_manager.repository.CustomerRepository;
 import com.unitedheavylift.project_manager.repository.DocumentRepository;
 import com.unitedheavylift.project_manager.repository.ProjectContactRepository;
 import com.unitedheavylift.project_manager.repository.ProjectMemberRepository;
@@ -9,6 +13,7 @@ import com.unitedheavylift.project_manager.repository.ProjectRepository;
 import com.unitedheavylift.project_manager.repository.TaskRepository;
 import com.unitedheavylift.project_manager.security.PermissionService;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;   
 import org.springframework.stereotype.Controller;
@@ -17,9 +22,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.PostMapping;
 
 /**
- * Handles the project detail page.
+ * Handles the project detail page and the "New project" form.
  */
 @Controller
 public class ProjectController {
@@ -30,19 +39,22 @@ public class ProjectController {
     private final ProjectContactRepository projectContactRepository;
     private final TaskRepository taskRepository;
     private final DocumentRepository documentRepository;
+    private final CustomerRepository customerRepository;
 
     public ProjectController(ProjectRepository projectRepository,
                              PermissionService permissionService,
                              ProjectMemberRepository projectMemberRepository,
                              ProjectContactRepository projectContactRepository,
                              TaskRepository taskRepository,
-                             DocumentRepository documentRepository) {
+                             DocumentRepository documentRepository,
+                             CustomerRepository customerRepository) {
         this.projectRepository = projectRepository;
         this.permissionService = permissionService;
         this.projectMemberRepository = projectMemberRepository;
         this.projectContactRepository = projectContactRepository;
         this.taskRepository = taskRepository;
         this.documentRepository = documentRepository;
+        this.customerRepository = customerRepository;
     }
 
     /**
@@ -72,4 +84,49 @@ public class ProjectController {
 
         return "project-detail";  
     }
+
+    /**
+     * Shows the empty "New project" form.
+     * Only users who may create projects can open it.
+     *
+     * @param currentUser the logged-in user (provided by CurrentUserAdvice)
+     * @param model       model for the template
+     * @return            name of the template
+     */
+    @GetMapping("/projects/new")
+    public String showNewProjectForm(@ModelAttribute(name = "currentUser", binding = false) AppUser currentUser, Model model) {
+        if (!permissionService.canCreateProject(currentUser)) {
+            throw new AccessDeniedException("User may not create projects");
+        }
+
+        model.addAttribute("projectForm", new ProjectForm());
+        model.addAttribute("customerOptions", customerRepository.findAll(Sort.by("name")));
+
+        return "project-form";
+    }
+
+    /**
+     * Receives the submitted "New project" form and validates it.
+     * On errors the form is shown again with messages.
+     *
+     * @param projectForm   the submitted form data
+     * @param bindingResult validation errors of projectForm
+     * @param currentUser   the logged-in user (provided by CurrentUserAdvice)
+     * @param model         model for the template
+     * @return              the form again on errors, otherwise a redirect
+     */
+    @PostMapping("/projects/new")
+    public String createProject(@Valid @ModelAttribute("projectForm") ProjectForm projectForm,
+                                BindingResult bindingResult,
+                                @ModelAttribute(name = "currentUser", binding = false) AppUser currentUser,
+                                Model model) {
+                                    if (!permissionService.canCreateProject(currentUser)) {
+                                        throw new AccessDeniedException("User may not create projects");
+                                    }
+                                    if (bindingResult.hasErrors()) {
+                                        model.addAttribute("customerOptions", customerRepository.findAll(Sort.by("name")));
+                                        return "project-form";
+                                    }
+                                    return "redirect:/";
+                                }
 }
