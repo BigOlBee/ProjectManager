@@ -6,28 +6,37 @@
 <div th:replace="~{fragments/layout :: pageHeader}"></div>
 
 <main class="content">
-    <h1 th:text="${customer.name}">Customer name</h1>
-    
-    <section class="customer-address">
-        <h2>Address</h2>
+    <h1 class="page-title" th:text="${customer.name}">Customer name</h1>
+    <p class="page-subtitle">Customer</p>
 
-        <p th:unless="${customer.hasAddress()}">No address on file.</p>
+    <div class="columns">
 
-        <div class="address" th:if="${customer.hasAddress()}">
-            <div th:unless="${#strings.isEmpty(customer.streetLine)}"
-                 th:text="${customer.streetLine}">Street 1</div>
-            <div th:unless="${#strings.isEmpty(customer.cityLine)}"
-                 th:text="${customer.cityLine}">12345 City</div>
-            <div th:unless="${#strings.isEmpty(customer.countryName)}"
-                 th:text="${customer.countryName}">Country</div>
-        </div>
-    </section>
+        <section class="card card-address">
+            <div class="card-head">
+                <h2 class="card-title">Address</h2>
+            </div>
 
-    <section class="customer-contacts">
-        <h2>Contacts</h2>
-        <th:block th:replace="~{fragments/contacts :: contactList(${contactRows},
-                    'No contacts for this customer.')}"></th:block>
-    </section>
+            <p class="empty-hint" th:unless="${customer.hasAddress()}">No address on file.</p>
+
+            <div class="address" th:if="${customer.hasAddress()}">
+                <div th:unless="${#strings.isEmpty(customer.streetLine)}"
+                     th:text="${customer.streetLine}">Street 1</div>
+                <div th:unless="${#strings.isEmpty(customer.cityLine)}"
+                     th:text="${customer.cityLine}">12345 City</div>
+                <div th:unless="${#strings.isEmpty(customer.countryName)}"
+                     th:text="${customer.countryName}">Country</div>
+            </div>
+        </section>
+
+        <section class="card card-contacts">
+            <div class="card-head">
+                <h2 class="card-title">Contacts</h2>
+            </div>
+            <th:block th:replace="~{fragments/contacts :: contactList(${contactRows},
+                        'No contacts for this customer.')}"></th:block>
+        </section>
+
+    </div>
 </main>
 
 </body>

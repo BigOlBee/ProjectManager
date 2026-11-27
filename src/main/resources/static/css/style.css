@@ -240,7 +240,7 @@ a:hover {
 }
 
 .card-projects {
-    flex: 1 1 320px;
+    flex: 1 1 360px;
 }
 
 .card-tasks {
@@ -399,4 +399,95 @@ a:hover {
 /* Keeps line breaks entered by the user, collapses repeated spaces */
 .multiline {
     white-space: pre-line;
+}
+
+/* Task page: description wider than details, both wrap on small screens */
+.card-description {
+    flex: 2 1 420px;
+}
+
+.card-details {
+    flex: 1 1 280px;
+}
+
+/* Term-value list in two columns: terms as wide as the longest one */
+.detail-list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 16px;
+    margin: 0;
+}
+
+.detail-list dt {
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+/* Also overrides the margin of .empty-hint inside the list */
+.detail-list dd {
+    margin: 0;
+    min-width: 0;
+}
+
+/* Status markers set by the templates (home, project and task page) */
+.overdue {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.inactive {
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+/* Task table (fragments/tasks.html, home page and project page) */
+.task-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.task-table th,
+.task-table td {
+    padding: 12px 10px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.task-table thead th {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    border-bottom: 1px solid var(--color-border);
+    white-space: nowrap;
+}
+
+.task-table td {
+    border-top: 1px solid var(--color-divider);
+}
+
+.task-group th {
+    background: var(--color-page);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-heading);
+}
+
+.task-title a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.task-project {
+    color: var(--color-text-muted);
+}
+
+.task-due {
+    white-space: nowrap;
+}
+
+.review-highlight {
+    background: #FFF8E8;
 }
