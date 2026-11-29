@@ -440,21 +440,21 @@ a:hover {
     font-style: italic;
 }
 
-/* Task table (fragments/tasks.html, home page and project page) */
-.task-table {
+/* Data table: shared base for all tables (task table, document table) */
+.data-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 14px;
 }
 
-.task-table th,
-.task-table td {
+.data-table th,
+.data-table td {
     padding: 12px 10px;
     text-align: left;
     vertical-align: middle;
 }
 
-.task-table thead th {
+.data-table thead th {
     font-size: 12px;
     font-weight: 600;
     text-transform: uppercase;
@@ -464,10 +464,11 @@ a:hover {
     white-space: nowrap;
 }
 
-.task-table td {
+.data-table td {
     border-top: 1px solid var(--color-divider);
 }
 
+/* Task table (fragments/tasks.html, home page and project page): task-specific parts */
 .task-group th {
     background: var(--color-page);
     font-size: 13px;
@@ -490,4 +491,70 @@ a:hover {
 
 .review-highlight {
     background: #FFF8E8;
+}
+
+/* Project page: sidebar with project data, task and document lists next to it */
+.project-sidebar,
+.project-lists {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.project-sidebar {
+    flex: 1 1 320px;
+}
+
+.project-lists {
+    flex: 999 1 560px;
+}
+
+/* Member list on the project page: name left, role right */
+.member-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.member-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--color-divider);
+}
+
+.member-item:first-child {
+    border-top: none;
+}
+
+/* Document table on the project page */
+.document-name {
+    font-weight: 600;
+}
+
+.document-date {
+    white-space: nowrap;
+}
+
+/* Flash messages (fragments/layout.html, shown once after a redirect) */
+.message-success,
+.message-error {
+    margin: 0 0 24px;
+    padding: 12px 16px;
+    border-left: 4px solid;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.message-success {
+    background: #DFF2E5;
+    color: #1C6536;
+}
+
+.message-error {
+    background: #FBE4E5;
+    color: var(--color-primary-hover);
 }
