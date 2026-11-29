@@ -4,97 +4,141 @@
 <body>
 
 <div th:replace="~{fragments/layout :: pageHeader}"></div>
-<div th:replace="~{fragments/layout :: flashMessages}"></div>
 
-<main>
-    <aside class="project-sidebar">
+<main class="content">
+    <div th:replace="~{fragments/layout :: flashMessages}"></div>
 
-        <h1 th:text="${project.title}">Project title</h1>
-        <a th:if="${@permissionService.canEditProject(currentUser, project)}"
-           th:href="@{/projects/{projectId}/edit(projectId=${project.id})}">Edit project</a>
-        <p class="multiline" th:text="${project.description}">Project description</p>
+    <h1 class="page-title" th:text="${project.title}">Project title</h1>
+    <p class="page-subtitle">Project</p>
 
-        <dl>
-            <dt>Status</dt>
-            <dd>
-                <span class="badge"
-                    th:classappend="|badge-${project.projectStatus}|"
-                    th:text="#{|status.${project.projectStatus}|}">In progress</span>
-            </dd>
+    <div class="columns">
 
-            <dt>Customer</dt>
-            <dd>
-                <a th:if="${@permissionService.canViewCustomerList(currentUser)}"
-                   th:href="@{/customers/{customerId}(customerId=${project.customer.id})}"
-                   th:text="${project.customer.name}">Customer name</a>
-                <span th:unless="${@permissionService.canViewCustomerList(currentUser)}"
-                      th:text="${project.customer.name}">Customer name</span>
-            </dd>
+        <aside class="project-sidebar">
 
-            <dt>Creation Date</dt>
-            <dd th:text="${#temporals.format(project.creationDate, 'yyyy-MM-dd')}">2026-01-01</dd>
+            <section class="card">
 
-            <dt>Created by</dt>
-            <dd th:text="${project.createdBy.displayName}">First Last</dd>
-        </dl>
+                <div class="card-head">
+                    <h2 class="card-title">Details</h2>
+                    <a class="btn btn-primary"
+                       th:if="${@permissionService.canEditProject(currentUser, project)}"
+                       th:href="@{/projects/{projectId}/edit(projectId=${project.id})}">Edit</a>
+                </div>
 
-        <h2>Members</h2>
+                <p class="multiline" th:text="${project.description}">Project description</p>
 
-        <ul>
-            <li th:each="memberRow : ${memberRows}"
-                th:classappend="${memberRow.isInactive()} ? 'inactive'">
-                <span th:text="${memberRow.displayName()}">First Last</span>
-                <span th:if="${memberRow.isInactive()}">(inactive)</span>,
-                <span class="role"
-                    th:classappend="|role-${memberRow.memberRole}|"
-                    th:text="#{|role.${memberRow.memberRole}|}">Lead</span>
-            </li>
-        </ul>
+                <dl class="detail-list">
 
-        <h2>Contacts</h2>
-        <th:block th:replace="~{fragments/contacts :: contactList(${contactRows},
-                    'No contacts linked to this project.')}"></th:block>
+                    <dt>Status</dt>
+                    <dd>
+                        <span class="badge"
+                            th:classappend="|badge-${project.projectStatus}|"
+                            th:text="#{|status.${project.projectStatus}|}">In progress</span>
+                    </dd>
 
-    </aside>
+                    <dt>Customer</dt>
+                    <dd>
+                        <a th:if="${@permissionService.canViewCustomerList(currentUser)}"
+                           th:href="@{/customers/{customerId}(customerId=${project.customer.id})}"
+                           th:text="${project.customer.name}">Customer name</a>
+                        <span th:unless="${@permissionService.canViewCustomerList(currentUser)}"
+                              th:text="${project.customer.name}">Customer name</span>
+                    </dd>
 
-    <section class="project-tasks">
-        <h2>Tasks</h2>
-         <a th:if="${@permissionService.canCreateTask(currentUser, project)}"
-           th:href="@{/projects/{projectId}/tasks/new(projectId=${project.id})}">New task</a>
-        <table>
-            <thead th:replace="~{fragments/tasks :: taskTableHead(false)}"></thead>
-            <tbody th:replace="~{fragments/tasks :: taskRowGroup('All tasks',
-                        ${taskRows}, false, 'No tasks in this project yet.', false)}"></tbody>
-        </table>
-    </section>
+                    <dt>Creation Date</dt>
+                    <dd th:text="${#temporals.format(project.creationDate, 'yyyy-MM-dd')}">2026-01-01</dd>
 
-    <section class="project-documents">
-        <h2>Documents</h2>
-        <a th:if="${@permissionService.canUploadDocument(currentUser, project)}"
-           th:href="@{/projects/{projectId}/documents/new(projectId=${project.id})}">Upload document</a>
-        <p th:if="${documentRows.isEmpty()}">No documents in this project yet.</p>
+                    <dt>Created by</dt>
+                    <dd th:text="${project.createdBy.displayName}">First Last</dd>
+                </dl>
+            </section>
 
-        <table th:unless="${documentRows.isEmpty()}">
-            <thead>
-            <tr>
-                <th>File name</th>
-                <th>Category</th>
-                <th>Type</th>
-                <th>Uploaded by</th>
-                <th>Uploaded</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="documentRow : ${documentRows}">
-                <td th:text="${documentRow.fileName}">file.pdf</td>
-                <td th:text="${documentRow.category}">other</td>
-                <td th:text="${documentRow.fileType} ?: '-'">pdf</td>
-                <td th:text="${documentRow.uploaderName()}">First Last</td>
-                <td th:text="${#temporals.format(documentRow.uploadDate, 'yyyy-MM-dd HH:mm')}">2026-01-01 12:00</td>
-            </tr>
-            </tbody>
-        </table>
-    </section>
+            <section class="card">
+                <div class="card-head">
+                    <h2 class="card-title">Members</h2>
+                </div>
+                    <ul class="member-list">
+                        <li class="member-item"
+                            th:each="memberRow : ${memberRows}"
+                            th:classappend="${memberRow.isInactive()} ? 'inactive'">
+                            <span>
+                                <span th:text="${memberRow.displayName()}">First Last</span>
+                                <span th:if="${memberRow.isInactive()}">(inactive)</span>
+                            </span>
+                            <span class="role"
+                                th:classappend="|role-${memberRow.memberRole}|"
+                                th:text="#{|role.${memberRow.memberRole}|}">Lead</span>
+                        </li>
+                    </ul>
+            </section>
+
+            <section class="card">
+                <div class="card-head">
+                    <h2 class="card-title">Contacts</h2>
+                </div>
+                <th:block th:replace="~{fragments/contacts :: contactList(${contactRows},
+                            'No contacts linked to this project.')}"></th:block>
+            </section>
+
+        </aside>
+
+        <div class="project-lists">
+
+            <section class="card project-tasks">
+
+                <div class="card-head">
+                    <h2 class="card-title">Tasks</h2>
+                    <a class="btn btn-primary"
+                       th:if="${@permissionService.canCreateTask(currentUser, project)}"
+                       th:href="@{/projects/{projectId}/tasks/new(projectId=${project.id})}">New task</a>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <thead th:replace="~{fragments/tasks :: taskTableHead(false)}"></thead>
+                        <tbody th:replace="~{fragments/tasks :: taskRowGroup('All tasks',
+                                    ${taskRows}, false, 'No tasks in this project yet.', false)}"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="card project-documents">
+
+                <div class="card-head">
+                    <h2 class="card-title">Documents</h2>
+                    <a class="btn btn-primary"
+                       th:if="${@permissionService.canUploadDocument(currentUser, project)}"
+                       th:href="@{/projects/{projectId}/documents/new(projectId=${project.id})}">Upload</a>
+                </div>
+
+                <p class="empty-hint" th:if="${documentRows.isEmpty()}">No documents in this project yet.</p>
+
+                <div class="table-scroll" th:unless="${documentRows.isEmpty()}">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th>File name</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Uploaded by</th>
+                            <th>Uploaded</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="documentRow : ${documentRows}">
+                            <td class="document-name" th:text="${documentRow.fileName}">file.pdf</td>
+                            <td th:text="${documentRow.category}">other</td>
+                            <td th:text="${documentRow.fileType} ?: '-'">pdf</td>
+                            <td th:text="${documentRow.uploaderName()}">First Last</td>
+                            <td class="document-date"
+                                th:text="${#temporals.format(documentRow.uploadDate, 'yyyy-MM-dd HH:mm')}">2026-01-01 12:00</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </div>
 </main>
 
 </body>

@@ -62,7 +62,7 @@
 
                     <div class="table-scroll">
                         <!--/* One table, one header, two separate sets of rows */-->
-                        <table class="task-table">
+                        <table class="data-table">
                             <thead th:replace="~{fragments/tasks :: taskTableHead(true)}"></thead>
                             <tbody th:replace="~{fragments/tasks :: taskRowGroup('Assigned to me',
                                         ${assignedTaskRows}, false, 'No tasks are assigned to you.', true)}"></tbody>
