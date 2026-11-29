@@ -342,8 +342,8 @@ a:hover {
     font-weight: 600;
 }
 
-/* Login page: card centered horizontally and vertically */
-.login-page {
+/* Pages without top bar (login, error pages): card centered horizontally and vertically */
+.centered-page {
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -351,19 +351,20 @@ a:hover {
     padding: 24px;
 }
 
-.login-card {
+.centered-card {
     width: 100%;
     max-width: 380px;
     padding-bottom: 24px;
 }
 
-.login-logo {
+.centered-logo {
     display: block;
     height: 44px;
     width: auto;
     margin: 0 auto 20px;
 }
 
+/* Login page */
 .login-message {
     margin: 0 0 12px;
     font-size: 14px;
@@ -371,25 +372,6 @@ a:hover {
 
 .login-error {
     color: var(--color-primary);
-}
-
-.login-form {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.login-form label {
-    margin-top: 8px;
-    font-weight: 600;
-    font-size: 14px;
-}
-
-.login-form input {
-    font: inherit;
-    padding: 10px 12px;
-    border: 1px solid #BDBDBD;
-    border-radius: 4px;
 }
 
 .login-form .btn {
@@ -557,4 +539,64 @@ a:hover {
 .message-error {
     background: #FBE4E5;
     color: var(--color-primary-hover);
+}
+
+/* Forms: shared base for all forms (login, new project) */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form label {
+    margin-top: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form input,
+.form select,
+.form textarea {
+    font: inherit;
+    color: inherit;
+    padding: 10px 12px;
+    border: 1px solid #BDBDBD;
+    border-radius: 4px;
+    background: var(--color-surface);
+}
+
+.form textarea {
+    resize: vertical;
+}
+
+/* Form card: limited width, spacing below the page title */
+.form-card {
+    max-width: 640px;
+    margin-top: 28px;
+}
+
+/* Values set by the system (shown, not editable), separated from the input fields */
+.form-info {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-divider);
+}
+
+/* Buttons at the end of a form, side by side */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+/* Validation errors: message below the field, red border on the field */
+.field-error {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-primary);
+}
+
+/* [L] .form .field-invalid statt nur .field-invalid: muss .form input schlagen (Spezifität) */
+.form .field-invalid {
+    border-color: var(--color-primary);
 }

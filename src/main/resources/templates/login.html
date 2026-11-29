@@ -5,11 +5,11 @@
 
 <body>
 
-    <main class="login-page">
+    <main class="centered-page">
 
-        <section class="card login-card">
+        <section class="card centered-card">
 
-            <img class="login-logo" th:src="@{/images/logo.png}" alt="Company logo">
+            <img class="centered-logo" th:src="@{/images/logo.png}" alt="Company logo">
 
             <div class="card-head">
                 <h1 class="card-title">Login</h1>
@@ -22,7 +22,7 @@
 
             <p class="login-message" th:if="${param.logout}">You have been logged out successfully.</p>
 
-            <form class="login-form" th:action="@{/login}" method="post">
+            <form class="form login-form" th:action="@{/login}" method="post">
                 <label for="username">Username</label>
                 <input type="text" id="username" name="username" autofocus>
 

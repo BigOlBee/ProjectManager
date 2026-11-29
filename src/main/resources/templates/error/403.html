@@ -1,15 +1,23 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 
 <head th:replace="~{fragments/layout :: pageHead('Access denied')}"></head>
 
 <body>
 
-    <h1>Access denied</h1>
+<main class="centered-page">
+    <section class="card centered-card">
 
-<p>You do not have permission to perform this action.</p>
+        <div class="card-head">
+            <h1 class="card-title">Access denied</h1>
+        </div>
 
-<p><a th:href=th:href="@{/}">Back to home</a></p>
+        <p>You do not have permission to view this page or perform this action.</p>
+
+        <a class="btn btn-primary" th:href="@{/}">Back to home</a>
+
+    </section>
+</main>
 
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head th:replace="~{fragments/layout :: pageHead(${project.title})}"></head>
 <body>
 
-<div th:replace="~{fragments/layout :: pageHeader}"></div>
+    <div th:replace="~{fragments/layout :: pageHeader}"></div>
 
 <main class="content">
     <div th:replace="~{fragments/layout :: flashMessages}"></div>
@@ -44,7 +44,7 @@
                               th:text="${project.customer.name}">Customer name</span>
                     </dd>
 
-                    <dt>Creation Date</dt>
+                    <dt>Creation date</dt>
                     <dd th:text="${#temporals.format(project.creationDate, 'yyyy-MM-dd')}">2026-01-01</dd>
 
                     <dt>Created by</dt>
