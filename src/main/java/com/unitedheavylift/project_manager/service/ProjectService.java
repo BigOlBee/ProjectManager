@@ -1,5 +1,7 @@
 package com.unitedheavylift.project_manager.service;
 
+import java.io.IOException;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,13 +22,16 @@ public class ProjectService {
     private final ProjectRepository projectRepository;
     private final ProjectMemberRepository projectMemberRepository;
     private final CustomerRepository customerRepository;
+    private final DocumentStorageService documentStorageService;
 
     public ProjectService(ProjectRepository projectRepository, 
                           ProjectMemberRepository projectMemberRepository, 
-                          CustomerRepository customerRepository) {
+                          CustomerRepository customerRepository,
+                          DocumentStorageService documentStorageService) {
         this.projectRepository = projectRepository;
         this.projectMemberRepository = projectMemberRepository;
         this.customerRepository = customerRepository;
+        this.documentStorageService = documentStorageService;
     }
 
     /**
@@ -39,15 +44,18 @@ public class ProjectService {
      * @param creator     the logged-in user who creates the project
      * @return the saved project (with its new id)
      * @throws IllegalArgumentException if the customer does not exist
+     * @throws IOException if the project folders cannot be created
      */
-    @Transactional 
-    public Project createProject(String title, String description, Integer customerId, AppUser creator) {
+    @Transactional(rollbackFor = IOException.class) 
+    public Project createProject(String title, String description, Integer customerId, AppUser creator) throws IOException {
         Customer customer = customerRepository.findById(customerId)
             .orElseThrow(() -> new IllegalArgumentException("Unknown customer: " + customerId));
 
         Project project = projectRepository.save(new Project(title, description, customer, creator));
 
-        projectMemberRepository.save(new ProjectMember(project, creator, "lead"));
+        projectMemberRepository.saveAndFlush(new ProjectMember(project, creator, "lead"));
+
+        documentStorageService.createProjectFolders(project.getBasePath());
 
         return project;
     }

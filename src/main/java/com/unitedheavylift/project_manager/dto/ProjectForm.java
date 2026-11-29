@@ -15,6 +15,8 @@ public class ProjectForm {
     @Size(max = 100, message = "The title must not be longer than 100 characters.")
     @Pattern(regexp = "[^\\\\/:*?\"<>|]*",
              message = "The title must not contain any of these characters: \\ / : * ? \" < > |")
+    @Pattern(regexp = "(.*[^.])?",
+             message = "The title must not end with a dot.")
     private String title;
 
     @NotBlank(message = "Please enter a description.")

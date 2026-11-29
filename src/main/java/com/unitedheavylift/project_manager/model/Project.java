@@ -62,10 +62,21 @@ public class Project {
         this.customer = customer;
         this.createdBy = createdBy;
 
-        this.basePath = "projects/" + title;
+        this.basePath = basePathFor(title);
 
         this.creationDate = LocalDateTime.now();
+
         this.projectStatus = "planned";
+    }
+
+    /**
+     * Returns the folder path of a project relative to documents.root.
+     *
+     * @param title the project title
+     * @return the path, e.g. "projects/Blade Storage" (no "/" at the edges)
+     */
+    public static String basePathFor(String title) {
+        return "projects/" + title;
     }
 
     public Integer getId() {

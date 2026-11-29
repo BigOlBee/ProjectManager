@@ -82,7 +82,9 @@ CREATE TABLE project (
     -- does not allow in folder names are rejected: \ / : * ? " < > |
     title VARCHAR(100) NOT NULL UNIQUE
         CONSTRAINT project_title_no_special_chars
-            CHECK (title ~ '^[^\\/:*?"<>|]+$'),
+            CHECK (title ~ '^[^\\/:*?"<>|]+$')
+        CONSTRAINT project_title_no_trailing_dot
+            CHECK (title !~ '\.$'),
 
     description VARCHAR(500) NOT NULL,
 
