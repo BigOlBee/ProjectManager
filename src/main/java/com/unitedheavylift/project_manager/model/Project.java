@@ -47,6 +47,27 @@ public class Project {
     protected Project() {
     }
 
+    /**
+     * Creates a new project with status "planned".
+     * The folder path is derived from the title.
+     *
+     * @param title       project title (already validated, becomes the folder name)
+     * @param description project description
+     * @param customer    customer of the project
+     * @param createdBy   user who creates the project
+     */
+    public Project(String title, String description, Customer customer, AppUser createdBy) {
+        this.title = title;
+        this.description = description;
+        this.customer = customer;
+        this.createdBy = createdBy;
+
+        this.basePath = "projects/" + title;
+
+        this.creationDate = LocalDateTime.now();
+        this.projectStatus = "planned";
+    }
+
     public Integer getId() {
         return id;
     }

@@ -69,4 +69,14 @@ public interface ProjectRepository extends JpaRepository<Project, Integer> {
             where p.id = :projectId
             """)
     Optional<Project> findByIdWithCustomerAndCreator(@Param("projectId") Integer projectId);
+
+    /**
+     * Checks whether a project with this title exists, ignoring upper/lower case.
+     * Needed because the title becomes the folder name and Windows does not
+     * distinguish "Blade Storage" from "blade storage".
+     *
+     * @param title the title to check
+     * @return true if such a project exists
+     */
+    boolean existsByTitleIgnoreCase(String title);
 }

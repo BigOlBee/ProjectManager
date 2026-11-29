@@ -37,6 +37,19 @@ public class ProjectMember {
     protected ProjectMember() {
     }
 
+    /**
+     * Creates a membership of a user in a project.
+     *
+     * @param project    the project
+     * @param user       the member
+     * @param memberRole "lead", "contributor" or "guest"
+     */
+    public ProjectMember(Project project, AppUser user, String memberRole) {
+        this.project = project;
+        this.user = user;
+        this.memberRole = memberRole;
+    }
+
     public Integer getId() {
         return id;
     }

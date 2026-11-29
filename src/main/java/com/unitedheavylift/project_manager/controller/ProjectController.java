@@ -12,6 +12,7 @@ import com.unitedheavylift.project_manager.repository.ProjectMemberRepository;
 import com.unitedheavylift.project_manager.repository.ProjectRepository;
 import com.unitedheavylift.project_manager.repository.TaskRepository;
 import com.unitedheavylift.project_manager.security.PermissionService;
+import com.unitedheavylift.project_manager.service.ProjectService;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
@@ -40,6 +41,7 @@ public class ProjectController {
     private final TaskRepository taskRepository;
     private final DocumentRepository documentRepository;
     private final CustomerRepository customerRepository;
+    private final ProjectService projectService;
 
     public ProjectController(ProjectRepository projectRepository,
                              PermissionService permissionService,
@@ -47,7 +49,8 @@ public class ProjectController {
                              ProjectContactRepository projectContactRepository,
                              TaskRepository taskRepository,
                              DocumentRepository documentRepository,
-                             CustomerRepository customerRepository) {
+                             CustomerRepository customerRepository,
+                             ProjectService projectService) {
         this.projectRepository = projectRepository;
         this.permissionService = permissionService;
         this.projectMemberRepository = projectMemberRepository;
@@ -55,6 +58,7 @@ public class ProjectController {
         this.taskRepository = taskRepository;
         this.documentRepository = documentRepository;
         this.customerRepository = customerRepository;
+        this.projectService = projectService;
     }
 
     /**
@@ -123,10 +127,23 @@ public class ProjectController {
                                     if (!permissionService.canCreateProject(currentUser)) {
                                         throw new AccessDeniedException("User may not create projects");
                                     }
+                                    // Only query the database if the title itself is valid
+                                    if (!bindingResult.hasFieldErrors("title") && projectRepository.existsByTitleIgnoreCase(projectForm.getTitle())) {
+                                        bindingResult.rejectValue("title", "title-taken", "A project with this title already exists.");
+                                    }
+                                    if (!bindingResult.hasFieldErrors("customerId")
+                                        && !customerRepository.existsById(projectForm.getCustomerId())) {
+                                        bindingResult.rejectValue("customerId", "customer.unknown", "Please select a customer.");
+                                        }
                                     if (bindingResult.hasErrors()) {
                                         model.addAttribute("customerOptions", customerRepository.findAll(Sort.by("name")));
                                         return "project-form";
                                     }
-                                    return "redirect:/";
+
+                                    Project project = projectService.createProject(projectForm.getTitle(), 
+                                            projectForm.getDescription(), projectForm.getCustomerId(), currentUser);
+
+                                    return "redirect:/projects/" + project.getId();
                                 }
+    
 }
