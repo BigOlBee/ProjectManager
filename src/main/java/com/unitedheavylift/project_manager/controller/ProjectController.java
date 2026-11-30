@@ -16,6 +16,7 @@ import com.unitedheavylift.project_manager.repository.TaskRepository;
 import com.unitedheavylift.project_manager.security.PermissionService;
 import com.unitedheavylift.project_manager.service.DocumentStorageService;
 import com.unitedheavylift.project_manager.service.ProjectService;
+import com.unitedheavylift.project_manager.dto.ProjectEditForm;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -179,19 +180,77 @@ public class ProjectController {
                                         return showFormAgain(model);
                                     }
                                 
-                                    // if (bindingResult.hasErrors()) {
-                                    //     model.addAttribute("customerOptions", customerRepository.findAll(Sort.by("name")));
-                                    //     return "project-form";
-                                    // }
-
-                                    // Project project = projectService.createProject(projectForm.getTitle(), 
-                                    //         projectForm.getDescription(), projectForm.getCustomerId(), currentUser);
-
-                                    // return "redirect:/projects/" + project.getId();
                                 }
                                 
-                                private String showFormAgain(Model model) {
-                                    model.addAttribute("customerOptions", customerRepository.findAll(Sort.by("name")));
-                                    return "project-form";
-                                }
+    private String showFormAgain(Model model) {
+        model.addAttribute("customerOptions", customerRepository.findAll(Sort.by("name")));
+        return "project-form";
+    }
+
+    /**
+     * Adds the display data for the edit form to the model and returns the view name.
+     * The form object itself is already in the model (GET: added manually, POST: via binding).
+     */
+    private String prepareEditForm(Project project, Model model) {
+        model.addAttribute("project", project);
+        model.addAttribute("statusOptions", Project.STATUSES);
+        return "project-edit-form";
+    }
+
+    @GetMapping("/projects/{projectId}/edit")
+    public String showEditProjectForm(@PathVariable Integer projectId,
+                                      @ModelAttribute(name = "currentUser", binding = false) AppUser currentUser,
+                                      Model model) {
+
+                                        Project project = projectRepository.findByIdWithCustomerAndCreator(projectId)
+                                                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+                                            if (!permissionService.canEditProject(currentUser, project)) {
+                                                throw new AccessDeniedException("Editing not allowed for project " + projectId);
+                                            }
+
+                                        ProjectEditForm projectEditForm = new ProjectEditForm();
+                                        projectEditForm.setDescription(project.getDescription());
+                                        projectEditForm.setProjectStatus(project.getProjectStatus());
+
+                                        model.addAttribute("projectEditForm", projectEditForm);
+                                        return prepareEditForm(project, model);
+                                      }
+
+    /**
+     * Validates the edit form. For archived projects only the status is checked,
+     * because the description cannot be changed there.
+     */
+    @PostMapping("/projects/{projectId}/edit") 
+    public String updateProject(@PathVariable Integer projectId, 
+                                @Valid @ModelAttribute ProjectEditForm projectEditForm,
+                                BindingResult bindingResult,
+                                @ModelAttribute (name = "currentUser", binding = false) AppUser currentUser,
+                                Model model, RedirectAttributes redirectAttributes) {
+        Project project = projectRepository.findByIdWithCustomerAndCreator(projectId)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        if (!permissionService.canEditProject(currentUser, project)) {
+            throw new AccessDeniedException(("Editing not allowed for project " + projectId));
+        }
+        if (!bindingResult.hasFieldErrors("projectStatus") && !Project.STATUSES.contains(projectEditForm.getProjectStatus())) {
+            bindingResult.rejectValue("projectStatus", "invalid", "Please select a valid status.");
+        }   
+        
+        boolean hasRelevantErrors = permissionService.isArchived(project)
+            ? bindingResult.hasFieldErrors("projectStatus")
+            : bindingResult.hasErrors();
+        
+        if (hasRelevantErrors) {
+            return prepareEditForm(project, model);
+        }
+
+        projectService.updateProject(project, 
+                projectEditForm.getDescription(), 
+                projectEditForm.getProjectStatus());
+
+        redirectAttributes.addFlashAttribute("successMessage", "Project \"" + project.getTitle() + "\" was updated.");
+        return "redirect:/projects/" + projectId;                           
+    }
+
+
 }

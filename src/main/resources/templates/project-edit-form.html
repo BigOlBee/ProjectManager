@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+    <head th:replace="~{fragments/layout :: pageHead('Edit project')}"></head>
+<body>
+
+    <div th:replace="~{fragments/layout :: pageHeader}"></div>
+
+    <main class="content">
+        <div th:replace="~{fragments/layout :: flashMessages}"></div>
+
+        <!-- Like the project page: title as heading, page type as subtitle -->
+        <h1 class="page-title" th:text="${project.title}">Project title</h1>
+        <p class="page-subtitle">Edit project</p>
+
+        <section class="card form-card">
+            <form class="form"
+                  th:action="@{/projects/{projectId}/edit(projectId=${project.id})}"
+                  th:object="${projectEditForm}" method="post">
+
+                <p class="message-error" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}">Error</p>
+
+                <!-- Archived projects: description is read-only, the server ignores it anyway -->
+                <p class="empty-hint" th:if="${@permissionService.isArchived(project)}">
+                    Archived project: only the status can be changed.
+                </p>
+
+                <th:block th:unless="${@permissionService.isArchived(project)}">
+                    <label for="description">Description</label>
+                    <textarea th:field="*{description}" th:errorclass="field-invalid" rows="5"></textarea>
+                    <p class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Error</p>
+                </th:block>
+
+                <label for="projectStatus">Status</label>
+                <select th:field="*{projectStatus}" th:errorclass="field-invalid">
+                    <option th:each="status : ${statusOptions}"
+                            th:value="${status}"
+                            th:text="#{status.__${status}__}">Status</option>
+                </select>
+                <p class="field-error" th:if="${#fields.hasErrors('projectStatus')}" th:errors="*{projectStatus}">Error</p>
+
+                <dl class="detail-list form-info">
+                    <th:block th:if="${@permissionService.isArchived(project)}">
+                        <dt>Description</dt>
+                        <dd class="multiline" th:text="${project.description}">Description</dd>
+                    </th:block>
+
+                    <dt>Customer</dt>
+                    <dd th:text="${project.customer.name}">Customer name</dd>
+
+                    <dt>Created by</dt>
+                    <dd th:text="${project.createdBy.displayName}">Creator name</dd>
+
+                    <dt>Creation date</dt>
+                    <dd th:text="${#temporals.format(project.creationDate, 'yyyy-MM-dd')}">2026-11-21</dd>
+                </dl>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <a class="btn btn-secondary"
+                       th:href="@{/projects/{projectId}(projectId=${project.id})}">Cancel</a>
+                </div>
+
+            </form>
+        </section>
+    </main>
+</body>
+</html>

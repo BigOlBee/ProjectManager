@@ -97,7 +97,7 @@ public class PermissionService {
      * @return true if the project has the status "archived"
      */
     public boolean isArchived(Project project) {
-        return "archived".equals(project.getProjectStatus());
+        return project.isArchived();
     }
 
     /**

@@ -59,4 +59,9 @@ public class ProjectService {
 
         return project;
     }
-}
+
+    @Transactional public void updateProject(Project project, String description, String projectStatus) {
+        project.updateDetails(description, projectStatus);
+        projectRepository.save(project);
+    }
+ }

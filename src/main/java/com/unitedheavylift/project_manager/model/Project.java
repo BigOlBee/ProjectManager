@@ -11,6 +11,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
+import java.util.List;
+
 /**
  * Transport project for a customer. The title is also used as the
  * name of the project folder in the document storage.
@@ -18,6 +20,13 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "project")
 public class Project {
+
+    /**
+     * All valid values of {@code project_status}, in display order.
+     * Must match the CHECK constraint on {@code project.project_status} in schema.sql.
+     */
+    public static final List<String> STATUSES =
+            List.of("planned", "in_progress", "completed", "archived");
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -77,6 +86,26 @@ public class Project {
      */
     public static String basePathFor(String title) {
         return "projects/" + title;
+    }
+
+    /**
+     * Returns whether the project is archived. Single source of this rule;
+     * PermissionService delegates to it.
+     */
+    public boolean isArchived() {
+        return "archived".equals(projectStatus);
+    }
+
+    /**
+     * Applies the editable data from the edit form.
+     * For archived projects only the status is changeable;
+     * resetting it never overwrites its description.
+     */
+    public void updateDetails(String newDescription, String newProjectStatus) {
+        if (!isArchived()) {
+            this.description = newDescription;
+        }
+        this.projectStatus = newProjectStatus;
     }
 
     public Integer getId() {
