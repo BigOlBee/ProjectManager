@@ -126,7 +126,7 @@
                         <tbody>
                         <tr th:each="documentRow : ${documentRows}">
                             <td class="document-name" th:text="${documentRow.fileName}">file.pdf</td>
-                            <td th:text="${documentRow.category}">other</td>
+                            <td th:text="#{category.__${documentRow.category}__}">Other</td>
                             <td th:text="${documentRow.fileType} ?: '-'">pdf</td>
                             <td th:text="${documentRow.uploaderName()}">First Last</td>
                             <td class="document-date"

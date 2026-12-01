@@ -61,7 +61,6 @@ public class PermissionService {
         return !"external".equals(user.getUserRole());
     }
 
-
     // PROJECT RULES --------------------------------------------------------
     /**
      * Looks up the role of a user within a project.

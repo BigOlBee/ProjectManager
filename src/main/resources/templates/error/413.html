@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head th:replace="~{fragments/layout :: pageHead('File too large')}"></head>
+
+<body>
+
+<main class="centered-page">
+    <section class="card centered-card">
+
+        <div class="card-head">
+            <h1 class="card-title">This file is too large</h1>
+        </div>
+
+        <p>The file exceeds the maximum upload size. Please go back and choose a smaller file; the limit is shown on the upload page.</p>
+
+        <!-- Error pages know the original URL (Spring Boot error attribute "path"),
+            e.g. /projects/5/documents/new; the project page is the part before /documents/ -->
+        <a class="btn btn-primary"
+        th:if="${path != null and #strings.contains(path, '/documents/')}"
+        th:href="@{${#strings.substringBefore(path, '/documents/')}}">Back to project</a>
+        <a class="btn btn-primary"
+        th:unless="${path != null and #strings.contains(path, '/documents/')}"
+        th:href="@{/}">Back to home</a>
+
+    </section>
+</main>
+
+</body>
+</html>

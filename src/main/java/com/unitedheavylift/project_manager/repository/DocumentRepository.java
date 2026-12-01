@@ -31,4 +31,14 @@ public interface DocumentRepository extends JpaRepository<Document, Integer> {
             """)
     List<DocumentOverview> findProjectOverviews(@Param("projectId") Integer projectId);
     
+    /**
+     * Checks whether a project already has a document with this name,
+     * ignoring upper/lower case (Windows does not distinguish
+     * "Quote.pdf" and "quote.pdf").
+     * 
+     * @param projectId id of the project
+     * @param fileName cleaned file name
+     * @return true if the name is already used in this project
+     */
+    boolean existsByProjectIdAndFileNameIgnoreCase(Integer projectId, String fileName);
 }

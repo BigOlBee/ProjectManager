@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+    <head th:replace="~{fragments/layout :: pageHead('Upload document')}"></head>
+<body>
+
+    <div th:replace="~{fragments/layout :: pageHeader}"></div>
+
+    <main class="content">
+        <div th:replace="~{fragments/layout :: flashMessages}"></div>
+
+        <!-- Like the other project forms: title as heading, page type as subtitle -->
+        <h1 class="page-title" th:text="${project.title}">Project title</h1>
+        <p class="page-subtitle">Upload document</p>
+
+        <section class="card form-card">
+            <!-- multipart/form-data: without it the browser sends only the file name, not the file -->
+            <form class="form"
+                  th:action="@{/projects/{projectId}/documents/new(projectId=${project.id})}"
+                  method="post" enctype="multipart/form-data">
+
+                <label for="file">File</label>
+                <input type="file" id="file" name="file">
+                <p class="empty-hint">Maximum file size: <span th:text="${maxFileSize}">500MB</span></p>
+
+                <label for="category">Category</label>
+                <select id="category" name="category">
+                    <!-- "other" is preselected: without a choice the category is Other (AF4.2-05) -->
+                    <option th:each="category : ${categoryOptions}"
+                            th:value="${category}"
+                            th:selected="${category == 'other'}"
+                            th:text="#{category.__${category}__}">Other</option>
+                </select>
+
+                <dl class="detail-list form-info">
+                    <dt>Uploaded by</dt>
+                    <dd th:text="${currentUser.displayName}">First Last</dd>
+
+                    <dt>Upload date</dt>
+                    <dd th:text="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd')}">2026-12-01</dd>
+
+                    <dt>File type</dt>
+                    <dd>Determined from the file extension</dd>
+                </dl>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Upload</button>
+                    <a class="btn btn-secondary"
+                       th:href="@{/projects/{projectId}(projectId=${project.id})}">Cancel</a>
+                </div>
+
+            </form>
+        </section>
+    </main>
+</body>
+</html>
