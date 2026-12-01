@@ -20,10 +20,6 @@ import org.springframework.web.multipart.MultipartFile;
  */
 @Service
 public class DocumentStorageService {
-    private final AppUserRepository appUserRepository;
-
-    private final AppUserDetailsService appUserDetailsService;
-
     /** Subfolder for each value of document.category. */
     private static final Map<String, String> FOLDER_BY_CATEGORY = Map.of(
         "email", "Emails",
@@ -36,8 +32,6 @@ public class DocumentStorageService {
 
     public DocumentStorageService(@Value("${documents.root}") String documentsRoot, AppUserDetailsService appUserDetailsService, AppUserRepository appUserRepository) {
         this.documentsRoot = Path.of(documentsRoot).toAbsolutePath().normalize();
-        this.appUserDetailsService = appUserDetailsService;
-        this.appUserRepository = appUserRepository;
     }
 
     /**

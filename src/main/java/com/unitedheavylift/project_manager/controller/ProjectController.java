@@ -30,8 +30,6 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import org.springframework.web.bind.annotation.RequestParam;
-
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.PostMapping;
 
@@ -43,7 +41,6 @@ public class ProjectController {
 
     private static final Logger log = LoggerFactory.getLogger(ProjectController.class);
 
-    private final ProjectManagerApplication projectManagerApplication;
     private final ProjectRepository projectRepository;
     private final PermissionService permissionService;
     private final ProjectMemberRepository projectMemberRepository;
@@ -73,7 +70,6 @@ public class ProjectController {
         this.customerRepository = customerRepository;
         this.projectService = projectService;
         this.documentStorageService = documentStorageService;
-        this.projectManagerApplication = projectManagerApplication;
     }
 
     /**

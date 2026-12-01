@@ -596,7 +596,6 @@ a:hover {
     color: var(--color-primary);
 }
 
-/* [L] .form .field-invalid statt nur .field-invalid: muss .form input schlagen (Spezifität) */
 .form .field-invalid {
     border-color: var(--color-primary);
 }
