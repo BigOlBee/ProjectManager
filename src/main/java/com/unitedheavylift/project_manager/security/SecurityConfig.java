@@ -26,7 +26,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // Static files hold no user data and must also load on the login page
                 .requestMatchers("/css/**", "/fonts/**", "/images/**").permitAll()
-                // Same rule as PermissionService.canViewCustomerList(): keep both in sync
+                // Same rule as PermissionService.canViewCustomerList(): keeps both in sync
                 .requestMatchers("/customers/**").hasAnyRole("ADMIN", "USER")
                 .anyRequest().authenticated()
             )
