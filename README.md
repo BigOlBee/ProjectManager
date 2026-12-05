@@ -12,7 +12,7 @@ This is a **partial implementation** (prototype). The scope was defined in the p
 
 - **Login** with a custom login page (Spring Security, BCrypt). Inactive accounts cannot log in.
 - **Permission system**
-  - Global user roles (admin, internal, external) plus project roles (`lead`, `contributor`, `guest`)
+  - Global user roles (admin, internal, external) plus project roles (`lead`, `user`, `guest`)
   - Buttons the user is not allowed to use are hidden. Every page and action is also checked on the server.
 - **Home page:** the user's projects plus tasks assigned to them or under their responsibility. Overdue tasks are highlighted.
 - **Project page:** details, members, contacts, tasks and documents of one project
