@@ -1,6 +1,6 @@
 # Project Manager
 
-> **Hinweis für Prüfende:** Dieses Repository ist Teil meiner Abschlussprüfung (Umschulung zur Fachinformatikerin, Projektarbeit mit 80 Stunden Umfang). Die Projektdokumentation mit allen Details liegt der Prüfung separat bei. Code, Datenbank und Oberfläche sind auf Englisch, weil der Auftraggeber intern Englisch spricht.
+> **Hinweis für Prüfende:** Dieses Repository ist Teil meiner Abschlussprüfung (Umschulung zur Fachinformatikerin, Projektarbeit mit 80 Stunden Umfang). Die Projektdokumentation mit allen Details liegt der Prüfung separat bei. Code, Datenbank und Oberfläche sind auf Englisch, da der Auftraggeber intern Englisch spricht.
 
 A web application for managing projects in heavy transport for the wind energy sector. It replaces an unstructured file share with a database-backed project structure: projects, participants, tasks and documents in one place, with access rights per user and per project.
 
