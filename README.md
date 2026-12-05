@@ -112,7 +112,10 @@ Unit tests cover the business rules in the entities (file type, overdue tasks, i
 Planned or useful, but not part of this partial implementation:
 
 - Creating tasks and changing task status (the "New task" button is a placeholder)
-- Project search, customer list, forms for customers, contacts and project members
+- Comments as an additional, task-related feature
+- Project search, customer list, forms for adding new customers, contacts and for linking project members
 - Replacing documents with a newer version; very large uploads (chunked upload)
-- Layout optimised for small screens
+- Download-functionality for documents (counterpart to upload)
+- Layout-optimization for small screens
 - Automated tests for controllers and permissions
+
